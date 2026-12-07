@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "TVFH",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "primary", "name": "Vereinsfarbe (Platzhalter)", "color": "#1d3557" },
+				{ "slug": "primary-contrast", "name": "Vereinsfarbe Kontrast", "color": "#ffffff" },
+				{ "slug": "accent", "name": "Akzent (Platzhalter)", "color": "#e4572e" },
+				{ "slug": "accent-contrast", "name": "Akzent Kontrast", "color": "#ffffff" },
+				{ "slug": "ink", "name": "Text", "color": "#17181c" },
+				{ "slug": "muted", "name": "Text gedämpft", "color": "#5d5a55" },
+				{ "slug": "paper", "name": "Hintergrund", "color": "#faf7f2" },
+				{ "slug": "surface", "name": "Fläche", "color": "#efe8dc" },
+				{ "slug": "line", "name": "Linie", "color": "#d9d1c3" },
+				{ "slug": "white", "name": "Weiß", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "heading",
+					"name": "Überschriften (Platzhalter)",
+					"fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, ui-serif, serif"
+				},
+				{
+					"slug": "body",
+					"name": "Fließtext (Platzhalter)",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				}
+			]
+		}
+	}
+}

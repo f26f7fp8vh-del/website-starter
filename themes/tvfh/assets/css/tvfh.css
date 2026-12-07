@@ -1,0 +1,15 @@
+/* TVFH – projektspezifische Ergänzungen. Grundstile kommen aus dem Starter-Theme. */
+
+.tvfh-header-cta .wp-block-button__link { white-space: nowrap; }
+@media (max-width: 599px) {
+	.tvfh-header-cta .wp-block-button__link { font-size: .8rem !important; padding: .55em 1em; }
+}
+
+/* Mobile Menü-Überlagerung: großzügig und gut lesbar */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	font-size: var(--wp--preset--font-size--large);
+	gap: 1rem;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	font-size: var(--wp--preset--font-size--medium);
+}

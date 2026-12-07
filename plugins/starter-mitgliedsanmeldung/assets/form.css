@@ -1,0 +1,29 @@
+.sma-form { --sma-line: var(--wp--preset--color--line, #d9d1c3); --sma-accent: var(--wp--preset--color--accent, #e4572e); }
+.sma-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem 1.25rem; }
+.sma-field { grid-column: span 6; display: flex; flex-direction: column; gap: .35rem; }
+.sma-half { grid-column: span 3; }
+.sma-third { grid-column: span 2; }
+.sma-twothirds { grid-column: span 4; }
+@media (max-width: 640px) { .sma-half, .sma-third, .sma-twothirds { grid-column: span 6; } }
+.sma-field > label, .sma-field legend { font-weight: 600; font-size: .95rem; }
+.sma-field fieldset { border: 0; padding: 0; margin: 0; }
+.sma-form input:not([type=checkbox]):not([type=radio]), .sma-form select, .sma-form textarea {
+	font: inherit; width: 100%; box-sizing: border-box;
+	padding: .75rem .9rem; border: 1.5px solid var(--sma-line); border-radius: 10px;
+	background: #fff; color: inherit; transition: border-color .2s, box-shadow .2s;
+}
+.sma-form input:focus, .sma-form select:focus, .sma-form textarea:focus {
+	outline: none; border-color: var(--sma-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sma-accent) 20%, transparent);
+}
+.sma-options { display: flex; gap: 1.5rem; margin-top: .35rem; }
+.sma-inline { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; cursor: pointer; }
+.sma-inline input { margin-top: .25rem; accent-color: var(--sma-accent); width: 1.15rem; height: 1.15rem; min-width: 1.15rem; flex-shrink: 0; }
+.sma-req { color: var(--sma-accent); }
+.sma-note { font-size: .85rem; opacity: .75; }
+.has-error input, .has-error select, .has-error textarea { border-color: #b3261e !important; }
+.sma-error { color: #b3261e; font-size: .875rem; margin: 0; }
+.sma-errors { border-left: 4px solid #b3261e; background: #fdecea; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.5rem; }
+.sma-errors a { color: #b3261e; }
+.sma-success { border-left: 4px solid #2e7d32; background: #edf7ee; padding: 1.25rem 1.5rem; border-radius: 8px; }
+.sma-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.js .sma-minor[hidden] { display: none; }
