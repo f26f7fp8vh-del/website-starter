@@ -248,6 +248,8 @@ img { height: auto; }
 	background: var(--wp--preset--color--paper);
 	color: var(--wp--preset--color--ink);
 	pointer-events: none;
+	overflow: hidden;
+	contain: layout paint;
 }
 body:not(.admin-bar) .starter-runner { top: 0; }
 .has-starter-runner { padding-top: var(--starter-runner-h); }
@@ -289,6 +291,13 @@ body.has-starter-runner:not(.admin-bar) .wp-site-blocks > .wp-block-template-par
 .starter-runner__obstacle svg { transform: scale(1.15); transform-origin: 50% 100%; overflow: visible; }
 .starter-runner__obstacle.is-cleared { opacity: .45; }
 .starter-runner__obstacle.is-finish { transform: translateX(-100%); }
+.starter-runner__obstacle.is-rings,
+.starter-runner__obstacle.is-vault { transform: translateX(-50%) scale(var(--starter-runner-s, 1)); transform-origin: 50% 100%; }
+.starter-runner__obstacle.is-rings.is-cleared,
+.starter-runner__obstacle.is-vault.is-cleared { opacity: .55; }
+.starter-runner__obstacle .starter-runner__rig,
+.starter-runner__obstacle.is-vault svg { transform: none; }
+.starter-runner__obstacle .starter-runner__rig { transform-origin: 50% 4px; will-change: transform; }
 .starter-runner__man {
 	position: absolute;
 	left: -20px;
@@ -304,6 +313,7 @@ body.has-starter-runner:not(.admin-bar) .wp-site-blocks > .wp-block-template-par
 	.starter-runner__man { transform-origin: 50% 100%; }
 	.starter-runner__obstacle svg { transform: scale(1); }
 	.starter-runner__man { width: 36px; height: 40px; left: -18px; }
+	:root { --starter-runner-s: .9; }
 }
 @media print { .starter-runner { display: none; } .has-starter-runner { padding-top: 0; } }
 

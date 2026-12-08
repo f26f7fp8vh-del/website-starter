@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TVFH_VERSION', '0.2.0' );
+define( 'TVFH_VERSION', '0.2.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_editor_style( 'assets/css/tvfh.css' );
@@ -16,11 +16,11 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support(
 		'starter-runner',
 		array(
-			array( 'hurdle', 0.14 ),
-			array( 'box', 0.32 ),
-			array( 'beam', 0.5 ),
-			array( 'buck', 0.67 ),
-			array( 'hurdle', 0.83 ),
+			array( 'hurdle', 0.12 ),
+			array( 'rings', 0.3 ),
+			array( 'vault', 0.5 ),
+			array( 'buck', 0.68 ),
+			array( 'hurdle', 0.84 ),
 			array( 'finish', 1 ),
 		)
 	);

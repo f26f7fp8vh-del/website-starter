@@ -37,7 +37,7 @@ Alles ist Standard-WordPress (Block-Theme, Website-Editor). Es gibt keinen Page-
 - **Farben**: Papier `#e9e2d6`, Tinte `#1b1a17`, Nudl-Rot `#c8331b`, Nacht `#13150e`, Creme `#f3e7c9`.
 - **Schriften** (lokal eingebunden, OFL-lizenziert): Instrument Serif (Display), Newsreader (Text), Schibsted Grotesk (Auszeichnung), UnifrakturMaguntia (Zeitungskopf).
 - **Elemente**: Datumszeile mit Haarlinien, invertierte Balken-Überschriften, Inline-Etiketten (`<mark class="tvfh-tag">`), gestrichelte Tickets, Zeitungsausschnitte, Fraktur-Zeitungskopf, Stempel, Tuschezeichnungen, Laufband, Statement-Text, der sich beim Scrollen einfärbt.
-- **Scroll-Läufer**: Männchen über dem Kopfbereich, das mit dem Lesefortschritt über Hürde, Sprungkasten, Schwebebalken und Bock bis zur Zielflagge läuft. Hindernisse und Positionen in `themes/tvfh-2/functions.php` (`starter-runner`).
+- **Scroll-Läufer**: Männchen über dem Kopfbereich, das mit dem Lesefortschritt über den Parcours läuft: Hürden, Schwingen an den Ringen, Salto vom Sprungbrett über den Kasten, Bock und Zielflagge. Läuft gedämpft hinter dem Scrollen her. Hindernisse und Positionen in `themes/tvfh-2/functions.php` (`starter-runner`).
 - Inspiration: Editorial-Look moderner Portfolio- und Boutique-Websites sowie die Tradition der Höttinger Faschingszeitung (Zeitungskopf, Tuschezeichnung, Mundart-Schlagzeilen). Es werden keine fremden Logos oder Grafiken übernommen.
 
 ## Corporate Design einsetzen (wenn es fertig ist)
