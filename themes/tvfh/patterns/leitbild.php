@@ -21,8 +21,8 @@ $tvfh_values = array(
 <!-- /wp:quote -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"17rem"}} -->
-<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)"><?php foreach ( $tvfh_values as $tvfh_value ) : ?><!-- wp:group {"className":"is-style-ticket starter-reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-ticket starter-reveal"><!-- wp:paragraph {"textColor":"accent","fontSize":"x-large","fontFamily":"heading"} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)"><?php foreach ( $tvfh_values as $tvfh_value ) : ?><!-- wp:group {"className":"is-style-card starter-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-card starter-reveal"><!-- wp:paragraph {"textColor":"accent","fontSize":"x-large","fontFamily":"heading"} -->
 <p class="has-accent-color has-text-color has-heading-font-family has-x-large-font-size"><?php echo esc_html( $tvfh_value[0] ); ?></p>
 <!-- /wp:paragraph -->
 

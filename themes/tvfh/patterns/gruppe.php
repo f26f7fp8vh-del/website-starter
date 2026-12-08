@@ -35,8 +35,8 @@
 <figure class="wp-block-image size-large has-custom-border"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/platzhalter.svg' ) ); ?>" alt="Foto der Gruppe (Platzhalter)" style="border-radius:14px"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"className":"is-style-ticket","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-ticket"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-card"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Auf einen Blick</h3>
 <!-- /wp:heading -->
 

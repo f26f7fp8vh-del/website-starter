@@ -1,0 +1,353 @@
+/* ==========================================================================
+   TVFH – Designsprache
+   Papier · Tinte · Nudl-Rot. Editorial-Typografie (Instrument Serif,
+   Newsreader, Schibsted Grotesk) mit Zeitungs-Elementen aus der
+   Höttinger Faschingszeitungs-Tradition: Zeitungskopf in Fraktur,
+   Haarlinien, invertierte Balken, Stempel, Tuschezeichnungen.
+   ========================================================================== */
+
+:root {
+	--tvfh-ink: var(--wp--preset--color--ink);
+	--tvfh-paper: var(--wp--preset--color--paper);
+	--tvfh-red: var(--wp--preset--color--accent);
+	--tvfh-night: var(--wp--preset--color--night);
+	--tvfh-cream: var(--wp--preset--color--cream);
+	--tvfh-ui: var(--wp--preset--font-family--ui);
+	--tvfh-display: var(--wp--preset--font-family--heading);
+	--tvfh-fraktur: var(--wp--preset--font-family--fraktur);
+	--tvfh-rule: 1px solid var(--tvfh-ink);
+}
+
+/* Papierstruktur – ganz leichtes Korn über der Seite */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	pointer-events: none;
+	opacity: .22;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--tvfh-red); color: var(--wp--preset--color--accent-contrast); }
+
+/* ---------- Grund-Typografie --------------------------------------- */
+
+h1, h2, h3, .wp-block-post-title { text-wrap: balance; }
+p { text-wrap: pretty; }
+.is-style-eyebrow,
+.has-ui-font-family {
+	font-family: var(--tvfh-ui) !important;
+}
+.is-style-eyebrow {
+	font-size: .75rem !important;
+	font-weight: 600 !important;
+	letter-spacing: .16em;
+	color: var(--tvfh-ink);
+}
+.is-style-eyebrow::before { content: "✖✖✖ "; color: var(--tvfh-red); letter-spacing: .05em; }
+.is-style-lead { font-size: var(--wp--preset--font-size--large); line-height: 1.35; color: var(--tvfh-ink); }
+
+/* Invertierter Zeitungsbalken */
+.is-style-banner {
+	background: var(--tvfh-ink);
+	color: var(--tvfh-paper) !important;
+	text-transform: uppercase;
+	line-height: .82 !important;
+	padding: .06em .12em .02em;
+	letter-spacing: -.01em;
+	display: block;
+}
+.is-style-banner.has-text-align-center { text-align: center; }
+.is-style-poster {
+	text-transform: uppercase;
+	font-size: var(--wp--preset--font-size--poster) !important;
+	line-height: .8 !important;
+	letter-spacing: -.025em;
+	margin-block: 0 !important;
+}
+.is-style-fraktur { font-family: var(--tvfh-fraktur) !important; letter-spacing: 0; text-transform: none; }
+
+/* Inline-Etiketten wie in der Zeitung */
+.tvfh-tag {
+	background: var(--tvfh-ink) !important;
+	color: var(--tvfh-paper) !important;
+	font-family: var(--tvfh-ui);
+	font-size: .62em;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	padding: .12em .4em .08em;
+	border-radius: 2px;
+	vertical-align: .18em;
+	white-space: nowrap;
+}
+.tvfh-tag.is-red { background: var(--tvfh-red) !important; }
+
+/* Statement – Wörter färben sich beim Scrollen */
+.is-style-statement {
+	font-family: var(--tvfh-display);
+	font-size: clamp(2.2rem, 5.4vw, 5.2rem) !important;
+	line-height: 1 !important;
+	letter-spacing: -.01em;
+}
+
+/* Zeitungsspalten mit Initiale */
+.is-style-dropcap { columns: 2 18rem; column-gap: 2.5rem; column-rule: var(--tvfh-rule); hyphens: auto; text-align: justify; }
+.is-style-dropcap::first-letter {
+	float: left;
+	font-family: var(--tvfh-display);
+	font-size: 5.2em;
+	line-height: .78;
+	padding: .04em .08em 0 0;
+	color: var(--tvfh-red);
+}
+
+/* ---------- Knöpfe ------------------------------------------------- */
+
+.wp-block-button__link::after { content: "\00a0↗"; display: inline-block; transition: transform .25s ease; }
+.wp-block-button__link:hover::after { transform: translate(2px, -2px); }
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--tvfh-ink);
+	border: 1px solid currentColor;
+}
+.wp-block-button.is-style-outline .wp-block-button__link:hover { background: var(--tvfh-ink); color: var(--tvfh-paper); }
+.wp-block-button.is-style-paper .wp-block-button__link { background: var(--tvfh-cream); color: var(--tvfh-night); border-color: var(--tvfh-cream); }
+.wp-block-button.is-style-paper .wp-block-button__link:hover { background: var(--tvfh-red); color: #fff; border-color: var(--tvfh-red); }
+
+/* ---------- Kopfbereich -------------------------------------------- */
+
+.starter-header {
+	background: var(--tvfh-paper);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border-bottom: var(--tvfh-rule);
+}
+.starter-header.is-scrolled { box-shadow: none; }
+.tvfh-wordmark { line-height: 1 !important; }
+.tvfh-wordmark .wp-block-site-title { font-family: var(--tvfh-fraktur); font-size: 1.6rem; line-height: 1; }
+.tvfh-wordmark .wp-block-site-title a { text-decoration: none; }
+.tvfh-wordmark p { font-family: var(--tvfh-ui); font-size: .625rem; letter-spacing: .2em; text-transform: uppercase; margin: .2rem 0 0 !important; }
+.starter-header .wp-block-navigation { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
+.starter-header .wp-block-navigation .wp-block-navigation-item__content { padding-block: .35rem; position: relative; }
+.starter-header .wp-block-navigation > .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	transition: transform .3s ease;
+}
+.starter-header .wp-block-navigation .wp-block-navigation-item:hover > .wp-block-navigation-item__content::after { transform: scaleX(1); }
+.starter-header .wp-block-navigation .current-menu-item > a,
+.starter-header .wp-block-navigation .current-menu-ancestor > a { color: var(--tvfh-red); }
+.starter-header .wp-block-navigation .wp-block-navigation__submenu-container {
+	background: var(--tvfh-paper) !important;
+	border: var(--tvfh-rule) !important;
+	border-radius: 3px;
+	box-shadow: 6px 6px 0 var(--tvfh-ink);
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: .9375rem;
+}
+.starter-header .wp-block-navigation .wp-block-navigation__submenu-container a:hover { background: var(--tvfh-ink); color: var(--tvfh-paper); }
+.tvfh-header-cta .wp-block-button__link { white-space: nowrap; }
+@media (max-width: 599px) {
+	.tvfh-header-cta .wp-block-button__link { font-size: .7rem !important; padding: .55em .8em; }
+	.tvfh-wordmark .wp-block-site-title { font-size: 1.25rem; }
+	.tvfh-wordmark p { display: none; }
+}
+.wp-block-navigation__responsive-container.is-menu-open { background: var(--tvfh-paper) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	font-family: var(--tvfh-display);
+	font-size: 2.2rem;
+	text-transform: none;
+	letter-spacing: 0;
+	gap: .6rem;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container { font-family: var(--tvfh-ui); font-size: 1rem !important; }
+
+/* ---------- Seitenkopf (Unterseiten) ------------------------------- */
+
+.tvfh-pagehead { border-bottom: var(--tvfh-rule); }
+.tvfh-pagehead .wp-block-post-title {
+	text-transform: uppercase;
+	font-size: var(--wp--preset--font-size--display) !important;
+	line-height: .82;
+	letter-spacing: -.02em;
+}
+.tvfh-dateline {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	border-block: var(--tvfh-rule);
+	padding-block: .45rem;
+	font-family: var(--tvfh-ui);
+	font-size: .6875rem;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+.tvfh-dateline > * { margin: 0 !important; }
+@media (max-width: 700px) { .tvfh-dateline > *:nth-child(2) { display: none; } }
+
+/* ---------- Zeitungskopf (Chronik) --------------------------------- */
+
+.tvfh-masthead { text-align: center; }
+.tvfh-masthead .tvfh-masthead__title {
+	font-family: var(--tvfh-fraktur) !important;
+	font-size: clamp(3.4rem, 11vw, 10rem) !important;
+	line-height: .95 !important;
+	margin: .1em 0 .05em !important;
+	text-transform: none;
+}
+.tvfh-masthead__rule { border-top: 3px double var(--tvfh-ink); height: 0; margin: 0 !important; }
+.tvfh-masthead__info { border-block: var(--tvfh-rule); }
+.tvfh-masthead__info > .wp-block-column { padding: .5rem 0; font-family: var(--tvfh-ui); font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; }
+.tvfh-masthead__info > .wp-block-column + .wp-block-column { border-left: var(--tvfh-rule); }
+.tvfh-masthead__info p { margin: 0; }
+
+/* ---------- Karten ------------------------------------------------- */
+
+.is-style-ticket {
+	border: 1.5px dashed var(--tvfh-ink);
+	border-radius: var(--starter-radius-l, 18px);
+	padding: var(--wp--preset--spacing--30);
+	background: transparent;
+	position: relative;
+	transition: background .3s ease, transform .3s ease;
+}
+.is-style-ticket:hover { background: rgba(255,255,255,.35); }
+.is-style-ticket > :first-child { margin-top: 0; }
+.is-style-ticket a { text-decoration: none; }
+.is-style-ticket h3 a::before { content: ""; position: absolute; inset: 0; }
+.is-style-ticket h3 a::after { content: "\00a0↗"; font-size: .6em; vertical-align: .35em; color: var(--tvfh-red); }
+.tvfh-num {
+	display: inline-grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border: 1px solid var(--tvfh-ink);
+	border-radius: 50%;
+	font-family: var(--tvfh-display);
+	font-size: 1.35rem;
+	line-height: 1;
+}
+.is-style-tilt { background: var(--wp--preset--color--white); border-radius: var(--starter-radius-m); }
+
+/* Zeitungsausschnitt */
+.is-style-clipping {
+	background: var(--wp--preset--color--white);
+	padding: var(--wp--preset--spacing--30);
+	box-shadow: 0 1px 0 rgba(27,26,23,.15), 0 18px 30px -18px rgba(27,26,23,.45);
+	clip-path: polygon(0 1.2%, 6% 0, 14% .9%, 23% 0, 31% 1%, 42% .2%, 50% 1.1%, 61% 0, 70% .8%, 79% .1%, 88% 1%, 100% 0, 100% 99%, 93% 100%, 85% 99.1%, 76% 100%, 66% 99.2%, 57% 100%, 47% 99%, 38% 99.9%, 27% 99.1%, 18% 100%, 9% 99.2%, 0 100%);
+	transform: rotate(var(--tvfh-rot, -.6deg));
+}
+.is-style-clipping:nth-child(even) { --tvfh-rot: .5deg; }
+
+/* Fotos */
+.wp-block-image.is-style-clipping img,
+.wp-block-image.is-style-archive img {
+	filter: grayscale(1) contrast(1.08) sepia(.18);
+	mix-blend-mode: multiply;
+	border: 0;
+	box-shadow: none;
+	transform: none;
+}
+.wp-block-image.is-style-clipping:hover img { filter: none; }
+.wp-block-image figcaption,
+.tvfh-caption {
+	font-family: var(--tvfh-ui);
+	font-size: .75rem;
+	letter-spacing: .02em;
+	text-align: left;
+	border-top: var(--tvfh-rule);
+	padding-top: .4rem;
+	margin-top: .5rem;
+	color: var(--tvfh-ink);
+}
+.wp-block-image figcaption strong { color: var(--tvfh-red); }
+
+/* Stempel */
+.tvfh-stamp img { width: 9rem; transform: rotate(-12deg); mix-blend-mode: multiply; opacity: .9; }
+
+/* Tuschezeichnungen */
+.tvfh-ink img { mix-blend-mode: multiply; }
+
+/* ---------- Laufband ---------------------------------------------- */
+
+.is-style-marquee {
+	font-family: var(--tvfh-display);
+	font-size: clamp(2rem, 4.2vw, 3.6rem);
+	line-height: 1.1;
+	padding-block: .35em !important;
+	border-block: var(--tvfh-rule);
+}
+.is-style-marquee p { white-space: nowrap; }
+.is-style-marquee .tvfh-x { color: var(--tvfh-red); font-family: var(--tvfh-ui); font-size: .6em; vertical-align: .15em; padding-inline: .4em; }
+.has-accent-background-color.is-style-marquee .tvfh-x,
+.has-night-background-color .tvfh-x { color: inherit; }
+
+/* ---------- Dunkle Abschnitte (Nacht & Creme) ---------------------- */
+
+.has-night-background-color { color: var(--tvfh-cream); }
+.has-night-background-color a:where(:not(.wp-element-button)) { color: var(--tvfh-cream); }
+.has-night-background-color .is-style-eyebrow { color: var(--tvfh-cream); }
+.has-night-background-color .tvfh-tag { background: var(--tvfh-cream) !important; color: var(--tvfh-night) !important; }
+.tvfh-bignum {
+	font-family: var(--tvfh-display);
+	font-size: clamp(4rem, 9vw, 8.5rem) !important;
+	line-height: .85 !important;
+	margin: 0 !important;
+}
+.tvfh-cols-ruled > .wp-block-column + .wp-block-column { border-left: 1px solid currentColor; padding-left: var(--wp--preset--spacing--30); }
+@media (max-width: 781px) { .tvfh-cols-ruled > .wp-block-column + .wp-block-column { border-left: 0; padding-left: 0; border-top: 1px solid currentColor; padding-top: var(--wp--preset--spacing--20); } }
+
+/* ---------- Zeitleiste im Zeitungsstil ---------------------------- */
+
+.starter-timeline::before { background: var(--tvfh-ink); width: 1px; }
+.starter-timeline__item::before { background: var(--tvfh-paper); border: 1px solid var(--tvfh-ink); box-shadow: none; width: 14px; height: 14px; }
+.starter-timeline__item.is-visible::before { background: var(--tvfh-red); border-color: var(--tvfh-red); }
+.starter-timeline__year { font-family: var(--tvfh-display) !important; color: var(--tvfh-red) !important; font-size: clamp(3rem, 6vw, 5.5rem) !important; }
+.starter-timeline__item h3 { font-size: var(--wp--preset--font-size--x-large); }
+
+/* ---------- Tabellen ---------------------------------------------- */
+
+.wp-block-table table { border-top: 2px solid var(--tvfh-ink); border-bottom: 2px solid var(--tvfh-ink); }
+.wp-block-table th { background: transparent; text-transform: uppercase; letter-spacing: .12em; font-size: .6875rem; border-bottom: var(--tvfh-rule) !important; }
+.wp-block-table td { border-bottom-color: var(--wp--preset--color--line) !important; }
+
+/* ---------- Formular ---------------------------------------------- */
+
+.sma-form input:not([type=checkbox]):not([type=radio]),
+.sma-form select,
+.sma-form textarea { border-radius: 3px !important; border-color: var(--tvfh-ink) !important; background: var(--wp--preset--color--white) !important; font-family: var(--tvfh-ui); }
+.sma-field > label, .sma-field legend { font-family: var(--tvfh-ui); text-transform: uppercase; letter-spacing: .1em; font-size: .6875rem !important; }
+
+/* ---------- Fußbereich -------------------------------------------- */
+
+.tvfh-footer { color: var(--tvfh-cream); }
+.tvfh-footer .tvfh-footer__claim {
+	font-family: var(--tvfh-display);
+	text-transform: uppercase;
+	font-size: clamp(3.2rem, 11.4vw, 15rem) !important;
+	line-height: .8 !important;
+	letter-spacing: -.03em;
+	margin-bottom: 0 !important;
+	white-space: nowrap;
+}
+.tvfh-footer .wp-block-site-title { font-family: var(--tvfh-fraktur); }
+.tvfh-footer .is-style-eyebrow::before { content: ""; }
+.tvfh-footer a { text-decoration: none; }
+.tvfh-footer a:hover { color: var(--tvfh-red) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	.is-style-clipping { transform: none; }
+}
+
+/* Zeitleisten-Ausschnitte: Punkt auf der Linie darf nicht abgeschnitten werden */
+.starter-timeline__item.is-style-clipping { clip-path: none; }

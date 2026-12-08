@@ -16,8 +16,8 @@ $tvfh_trips = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
-<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)"><?php foreach ( $tvfh_trips as $tvfh_trip ) : ?><!-- wp:group {"className":"is-style-ticket starter-reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-ticket starter-reveal"><!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"8px"}}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)"><?php foreach ( $tvfh_trips as $tvfh_trip ) : ?><!-- wp:group {"className":"is-style-tilt starter-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tilt starter-reveal"><!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"8px"}}} -->
 <figure class="wp-block-image size-large has-custom-border"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/platzhalter.svg' ) ); ?>" alt="Foto (Platzhalter)" style="border-radius:8px;aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 

@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const TVFH_SETUP_OPTION = 'tvfh_setup_version';
-const TVFH_SETUP_VERSION = '2';
+const TVFH_SETUP_VERSION = '1';
 
 /**
  * Seitenstruktur. Reihenfolge = Reihenfolge im Menü.
@@ -18,7 +18,7 @@ const TVFH_SETUP_VERSION = '2';
  */
 function tvfh_sitemap() {
 	return array(
-		array( 'slug' => 'start', 'title' => 'Start', 'patterns' => array( 'hero-start', 'laufband', 'statement', 'angebote-karten', 'chronik-teaser', 'zahlen', 'cta-mitglied' ), 'front' => true ),
+		array( 'slug' => 'start', 'title' => 'Start', 'patterns' => array( 'hero-start', 'zahlen', 'angebote-karten', 'geschichte-teaser', 'cta-mitglied' ), 'front' => true ),
 		array(
 			'slug'     => 'unser-verein',
 			'title'    => 'Unser Verein',
@@ -75,17 +75,6 @@ function tvfh_create_pages( $items, $parent_id = 0, $parent_path = '' ) {
 		$existing = get_page_by_path( $path, OBJECT, 'page' );
 		if ( $existing ) {
 			$id = $existing->ID;
-			// Seiten, die seit dem Anlegen nie bearbeitet wurden, bekommen das neue Design.
-			if ( $existing->post_modified_gmt === $existing->post_date_gmt ) {
-				$content = tvfh_pattern_content( $item['patterns'], $item['replace'] ?? array() );
-				if ( $content !== $existing->post_content ) {
-					wp_update_post( array( 'ID' => $id, 'post_content' => wp_slash( $content ) ) );
-					// Zeitstempel gleich halten, damit die Seite weiterhin als "unbearbeitet" gilt.
-					global $wpdb;
-					$wpdb->update( $wpdb->posts, array( 'post_modified' => $existing->post_date, 'post_modified_gmt' => $existing->post_date_gmt ), array( 'ID' => $id ) );
-					clean_post_cache( $id );
-				}
-			}
 		} else {
 			$id = wp_insert_post(
 				array(

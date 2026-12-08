@@ -6,8 +6,7 @@
  * Description: Angaben nach § 5 ECG und Offenlegung nach § 25 MedienG. Alle [Platzhalter] ausfüllen.
  */
 ?>
-<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
+<!-- wp:heading -->
 <h2 class="wp-block-heading">Angaben nach § 5 ECG und § 25 MedienG</h2>
 <!-- /wp:heading -->
 
@@ -49,5 +48,4 @@
 
 <!-- wp:paragraph -->
 <p>[Fotograf:innen bzw. Vereinsarchiv]</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:paragraph -->

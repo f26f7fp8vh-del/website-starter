@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Starter – Grundstile
+   Alle Werte kommen aus theme.json (CSS-Variablen --wp--preset--*).
+   Hier nur, was theme.json nicht ausdrücken kann.
+   ========================================================================== */
+
+:root {
+	--starter-radius-s: var(--wp--custom--radius--small, 6px);
+	--starter-radius-m: var(--wp--custom--radius--medium, 14px);
+	--starter-radius-l: var(--wp--custom--radius--large, 28px);
+	--starter-ease: var(--wp--custom--transition, 220ms cubic-bezier(.2,.7,.2,1));
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { height: auto; }
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.skip-link.screen-reader-text:focus {
+	background: var(--wp--preset--color--white);
+	padding: .75rem 1rem;
+	z-index: 100000;
+}
+
+/* ---------- Kopfzeile ---------------------------------------------------- */
+
+.starter-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	backdrop-filter: saturate(1.4) blur(12px);
+	-webkit-backdrop-filter: saturate(1.4) blur(12px);
+	background: color-mix(in srgb, var(--wp--preset--color--paper) 86%, transparent);
+	transition: box-shadow var(--starter-ease), background var(--starter-ease);
+}
+.admin-bar .starter-header { top: var(--wp-admin--admin-bar--height, 32px); }
+.starter-header.is-scrolled { box-shadow: 0 1px 0 var(--wp--preset--color--line); }
+.starter-header .wp-block-navigation .wp-block-navigation__submenu-container {
+	border: 1px solid var(--wp--preset--color--line) !important;
+	border-radius: var(--starter-radius-m);
+	padding: .5rem;
+	min-width: 230px;
+	box-shadow: var(--wp--preset--shadow--soft);
+}
+.starter-header .wp-block-navigation .wp-block-navigation__submenu-container a {
+	border-radius: var(--starter-radius-s);
+	padding: .45rem .75rem;
+}
+.starter-header .wp-block-navigation .wp-block-navigation__submenu-container a:hover {
+	background: var(--wp--preset--color--surface);
+}
+.starter-header .wp-block-navigation a { text-decoration: none; }
+.starter-header .wp-block-navigation .current-menu-item > a,
+.starter-header .wp-block-navigation .current-menu-ancestor > a { color: var(--wp--preset--color--accent); }
+
+/* ---------- Typografische Stile --------------------------------------- */
+
+.is-style-eyebrow {
+	font-family: var(--wp--preset--font-family--body) !important;
+	font-size: var(--wp--preset--font-size--small) !important;
+	font-weight: 600 !important;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent);
+}
+.is-style-lead {
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+	color: var(--wp--preset--color--muted);
+}
+
+/* ---------- Karten ---------------------------------------------------- */
+
+.is-style-card,
+.is-style-tilt {
+	background: var(--wp--preset--color--white);
+	border-radius: var(--starter-radius-m);
+	box-shadow: var(--wp--preset--shadow--soft);
+	padding: var(--wp--preset--spacing--30);
+}
+.is-style-card > :first-child,
+.is-style-tilt > :first-child { margin-top: 0; }
+
+/* 3D-Neigung: per JS werden --rx / --ry / --mx / --my gesetzt. */
+.is-style-tilt {
+	position: relative;
+	transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+	transform-style: preserve-3d;
+	transition: transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow var(--starter-ease);
+	will-change: transform;
+}
+.is-style-tilt.is-tilting { transition: transform 80ms linear, box-shadow var(--starter-ease); box-shadow: var(--wp--preset--shadow--lifted); }
+.is-style-tilt::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.55), transparent 45%);
+	opacity: 0;
+	transition: opacity var(--starter-ease);
+}
+.is-style-tilt.is-tilting::after { opacity: 1; }
+.is-style-tilt > * { transform: translateZ(28px); }
+.is-style-tilt a { text-decoration: none; }
+.is-style-tilt a::before { /* ganze Karte klickbar, wenn die Überschrift verlinkt ist */
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* ---------- Archivfoto ------------------------------------------------- */
+
+.wp-block-image.is-style-archive img {
+	filter: sepia(.35) contrast(1.05) saturate(.85);
+	border: 10px solid var(--wp--preset--color--white);
+	box-shadow: var(--wp--preset--shadow--soft);
+	transform: rotate(-1.2deg);
+	transition: filter var(--starter-ease), transform var(--starter-ease);
+}
+.wp-block-image.is-style-archive:hover img { filter: none; transform: rotate(0); }
+
+/* ---------- Einblenden beim Scrollen ----------------------------------- */
+
+.js .starter-reveal {
+	opacity: 0;
+	transform: perspective(1000px) translateY(32px) rotateX(10deg);
+	transform-origin: 50% 100%;
+	transition: opacity 700ms ease, transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+.js .starter-reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 3D-Bühne (three.js) ---------------------------------------- */
+
+.starter-scene {
+	position: relative;
+	min-height: 320px;
+	aspect-ratio: 1 / 1;
+	width: 100%;
+}
+.starter-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.starter-scene__fallback {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	transition: opacity 600ms ease;
+}
+.starter-scene.is-ready .starter-scene__fallback { opacity: 0; pointer-events: none; }
+
+/* ---------- Zeitleiste ---------------------------------------------- */
+
+.starter-timeline { position: relative; perspective: 1200px; }
+.starter-timeline::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 2px;
+	transform: translateX(-1px);
+	background: linear-gradient(var(--wp--preset--color--line), var(--wp--preset--color--accent), var(--wp--preset--color--line));
+}
+.starter-timeline__item {
+	position: relative;
+	width: calc(50% - var(--wp--preset--spacing--40));
+	margin-block: 0 var(--wp--preset--spacing--40) !important;
+}
+.starter-timeline__item:nth-child(odd) { margin-right: auto !important; margin-left: 0 !important; }
+.starter-timeline__item:nth-child(even) { margin-left: auto !important; margin-right: 0 !important; }
+.starter-timeline__item::before {
+	content: "";
+	position: absolute;
+	top: 1.6rem;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent);
+	box-shadow: 0 0 0 6px var(--wp--preset--color--paper);
+}
+.starter-timeline__item:nth-child(odd)::before { right: calc(-1 * var(--wp--preset--spacing--40) - 8px); }
+.starter-timeline__item:nth-child(even)::before { left: calc(-1 * var(--wp--preset--spacing--40) - 8px); }
+.js .starter-timeline__item.starter-reveal:nth-child(odd) { transform: perspective(1000px) translateX(-40px) rotateY(18deg); transform-origin: 100% 50%; }
+.js .starter-timeline__item.starter-reveal:nth-child(even) { transform: perspective(1000px) translateX(40px) rotateY(-18deg); transform-origin: 0% 50%; }
+.js .starter-timeline__item.starter-reveal.is-visible { transform: none; }
+.starter-timeline__year {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xx-large) !important;
+	line-height: 1 !important;
+	color: var(--wp--preset--color--primary);
+	margin: 0 !important;
+}
+
+@media (max-width: 781px) {
+	.starter-timeline::before { left: 8px; }
+	.starter-timeline__item { width: auto; margin-left: 2.5rem !important; margin-right: 0 !important; }
+	.starter-timeline__item:nth-child(n)::before { left: calc(-2.5rem + 0px); right: auto; }
+}
+
+/* ---------- Großes Jahr / Zahl ---------------------------------------- */
+
+.starter-bigyear {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(5rem, 18vw, 14rem) !important;
+	line-height: .85 !important;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+	color: transparent;
+	-webkit-text-stroke: 2px var(--wp--preset--color--primary);
+	margin: 0 !important;
+}
+
+/* ---------- Tabellen ------------------------------------------------- */
+
+.wp-block-table table { border-collapse: collapse; width: 100%; }
+.wp-block-table th { text-align: left; background: var(--wp--preset--color--surface); }
+.wp-block-table td, .wp-block-table th { border: 0; border-bottom: 1px solid var(--wp--preset--color--line); padding: .7rem .8rem; }
+
+/* ---------- Bewegung reduzieren --------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.js .starter-reveal,
+	.js .starter-timeline__item.starter-reveal:nth-child(n) { opacity: 1; transform: none; transition: none; }
+	.is-style-tilt { transform: none !important; transition: none; }
+	.wp-block-image.is-style-archive img { transition: none; }
+}
+
+/* ---------- Scroll-Läufer ------------------------------------------- */
+
+:root {
+	--starter-runner-h: 58px;
+	--starter-runner-accent: var(--wp--preset--color--accent);
+	--starter-runner-paper: var(--wp--preset--color--paper);
+}
+.starter-runner {
+	position: fixed;
+	z-index: 100;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	left: 0;
+	right: 0;
+	height: var(--starter-runner-h);
+	padding: 0 22px;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	pointer-events: none;
+}
+body:not(.admin-bar) .starter-runner { top: 0; }
+.has-starter-runner { padding-top: var(--starter-runner-h); }
+.wp-site-blocks > .wp-block-template-part:has(> .starter-header) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 60;
+}
+body:not(.admin-bar) .wp-site-blocks > .wp-block-template-part:has(> .starter-header) { top: 0; }
+.has-starter-runner .wp-site-blocks > .wp-block-template-part:has(> .starter-header) { top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--starter-runner-h)); }
+body.has-starter-runner:not(.admin-bar) .wp-site-blocks > .wp-block-template-part:has(> .starter-header) { top: var(--starter-runner-h); }
+.wp-block-template-part > .starter-header { position: relative; top: auto !important; }
+.starter-runner__track { position: relative; height: 100%; }
+.starter-runner__ground,
+.starter-runner__fill {
+	position: absolute;
+	left: -22px;
+	right: -22px;
+	bottom: 6px;
+	height: 1px;
+	background: currentColor;
+}
+.starter-runner__fill {
+	height: 3px;
+	bottom: 5px;
+	left: 0;
+	right: 0;
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	background: var(--starter-runner-accent);
+}
+.starter-runner__obstacle {
+	position: absolute;
+	bottom: 6px;
+	transform: translateX(-50%);
+	line-height: 0;
+	transition: opacity .3s ease;
+}
+.starter-runner__obstacle svg { transform: scale(1.15); transform-origin: 50% 100%; overflow: visible; }
+.starter-runner__obstacle.is-cleared { opacity: .45; }
+.starter-runner__obstacle.is-finish { transform: translateX(-100%); }
+.starter-runner__man {
+	position: absolute;
+	left: -20px;
+	bottom: 4px;
+	width: 40px;
+	height: 44px;
+	overflow: visible;
+	will-change: transform;
+}
+@media (max-width: 600px) {
+	:root { --starter-runner-h: 50px; }
+	.starter-runner { padding: 0 14px; }
+	.starter-runner__man { transform-origin: 50% 100%; }
+	.starter-runner__obstacle svg { transform: scale(1); }
+	.starter-runner__man { width: 36px; height: 40px; left: -18px; }
+}
+@media print { .starter-runner { display: none; } .has-starter-runner { padding-top: 0; } }
+
+/* ---------- Laufband (Marquee) ------------------------------------- */
+
+.starter-marquee { overflow: hidden; white-space: nowrap; }
+.starter-marquee__inner { display: inline-flex; gap: 0; animation: starter-marquee var(--starter-marquee-speed, 38s) linear infinite; }
+.starter-marquee__inner > * { margin: 0 !important; padding-right: 1.5em; flex: none; }
+.starter-marquee:hover .starter-marquee__inner { animation-play-state: paused; }
+@keyframes starter-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Wort-für-Wort-Einfärbung beim Scrollen -------------------- */
+
+.starter-scrub .starter-word { transition: opacity .25s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+	.starter-marquee__inner { animation: none; }
+	.starter-scrub .starter-word { opacity: 1 !important; }
+}

@@ -11,14 +11,14 @@ $tvfh_groups = array(
 );
 ?>
 <!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide"><?php foreach ( $tvfh_groups as $tvfh_label => $tvfh_people ) : ?><!-- wp:heading {"className":"is-style-banner"} -->
-<h2 class="wp-block-heading is-style-banner"><?php echo esc_html( $tvfh_label ); ?></h2>
+<div class="wp-block-group alignwide"><?php foreach ( $tvfh_groups as $tvfh_label => $tvfh_people ) : ?><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php echo esc_html( $tvfh_label ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"13rem"}} -->
-<div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--50)"><?php foreach ( $tvfh_people as $tvfh_person ) : ?><!-- wp:group {"className":"is-style-ticket starter-reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-ticket starter-reveal"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"medium","className":"is-style-clipping","style":{"border":{"radius":"999px"}}} -->
-<figure class="wp-block-image size-medium has-custom-border is-style-clipping"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/platzhalter.svg' ) ); ?>" alt="Portrait (Platzhalter)" style="border-radius:999px;aspect-ratio:1;object-fit:cover"/></figure>
+<div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--50)"><?php foreach ( $tvfh_people as $tvfh_person ) : ?><!-- wp:group {"className":"is-style-tilt starter-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tilt starter-reveal"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"medium","style":{"border":{"radius":"999px"}}} -->
+<figure class="wp-block-image size-medium has-custom-border"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/platzhalter.svg' ) ); ?>" alt="Portrait (Platzhalter)" style="border-radius:999px;aspect-ratio:1;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3,"fontSize":"large"} -->

@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p dist
 rm -f dist/*.zip
-(cd themes && zip -qr ../dist/starter.zip starter -x '*.DS_Store')
-(cd themes && zip -qr ../dist/tvfh.zip tvfh -x '*.DS_Store')
+for t in starter starter-2 tvfh tvfh-2; do
+	(cd themes && zip -qr "../dist/$t.zip" "$t" -x '*.DS_Store')
+done
 (cd plugins && zip -qr ../dist/starter-mitgliedsanmeldung.zip starter-mitgliedsanmeldung -x '*.DS_Store')
 ls -lh dist

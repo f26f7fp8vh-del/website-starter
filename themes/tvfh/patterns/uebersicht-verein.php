@@ -17,8 +17,8 @@ $tvfh_links = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"grid","minimumColumnWidth":"15rem"}} -->
-<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)"><?php foreach ( $tvfh_links as $tvfh_link ) : ?><!-- wp:group {"className":"is-style-ticket starter-reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-ticket starter-reveal"><!-- wp:heading {"level":3,"fontSize":"x-large"} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)"><?php foreach ( $tvfh_links as $tvfh_link ) : ?><!-- wp:group {"className":"is-style-tilt starter-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tilt starter-reveal"><!-- wp:heading {"level":3,"fontSize":"x-large"} -->
 <h3 class="wp-block-heading has-x-large-font-size"><a href="<?php echo esc_attr( $tvfh_link[1] ); ?>"><?php echo esc_html( $tvfh_link[0] ); ?></a></h3>
 <!-- /wp:heading -->
 

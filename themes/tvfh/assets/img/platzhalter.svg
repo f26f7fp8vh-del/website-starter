@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Platzhalter: Foto folgt">
-  <rect width="1200" height="800" fill="#ddd3c3"/>
-  <g fill="none" stroke="#bdb2a1" stroke-width="18">
+  <rect width="1200" height="800" fill="#efe8dc"/>
+  <g fill="none" stroke="#d9d1c3" stroke-width="18">
     <circle cx="510" cy="470" r="110"/>
     <circle cx="690" cy="470" r="110"/>
     <path d="M510 0v360M690 0v360"/>
   </g>
-  <text x="600" y="700" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#5f5850" letter-spacing="6">FOTO FOLGT</text>
+  <text x="600" y="700" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#5d5a55" letter-spacing="6">FOTO FOLGT</text>
 </svg>

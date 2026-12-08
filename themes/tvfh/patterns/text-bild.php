@@ -26,8 +26,8 @@
 <!-- /wp:columns -->
 
 <!-- wp:columns {"className":"starter-reveal","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-<div class="wp-block-columns starter-reveal" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:column {"className":"is-style-ticket"} -->
-<div class="wp-block-column is-style-ticket"><!-- wp:heading {"level":3} -->
+<div class="wp-block-columns starter-reveal" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Fakt 1</h3>
 <!-- /wp:heading -->
 
@@ -36,8 +36,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-ticket"} -->
-<div class="wp-block-column is-style-ticket"><!-- wp:heading {"level":3} -->
+<!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Fakt 2</h3>
 <!-- /wp:heading -->
 
@@ -46,8 +46,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-ticket"} -->
-<div class="wp-block-column is-style-ticket"><!-- wp:heading {"level":3} -->
+<!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Fakt 3</h3>
 <!-- /wp:heading -->
 
