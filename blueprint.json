@@ -5,7 +5,7 @@
 	"steps": [
 		{ "step": "setSiteLanguage", "language": "de_DE" },
 		{ "step": "activatePlugin", "pluginPath": "starter-mitgliedsanmeldung/starter-mitgliedsanmeldung.php" },
-		{ "step": "activateTheme", "themeFolderName": "tvfh-2" },
+		{ "step": "activateTheme", "themeFolderName": "tvfh-3" },
 		{ "step": "wp-cli", "command": "wp tvfh setup" }
 	]
 }

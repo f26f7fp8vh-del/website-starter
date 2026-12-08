@@ -1,0 +1,371 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "TVFH 3",
+	"settings": {
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1360px"
+		},
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"name": "Schwarz",
+					"color": "#111214"
+				},
+				{
+					"slug": "primary-contrast",
+					"name": "Weiß",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent",
+					"name": "Signalrot",
+					"color": "#ff4a2b"
+				},
+				{
+					"slug": "accent-contrast",
+					"name": "Signalrot Kontrast",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "ink",
+					"name": "Text",
+					"color": "#111214"
+				},
+				{
+					"slug": "muted",
+					"name": "Text gedämpft",
+					"color": "#686a70"
+				},
+				{
+					"slug": "paper",
+					"name": "Hintergrund",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "surface",
+					"name": "Fläche",
+					"color": "#f3f1ec"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#e4e1da"
+				},
+				{
+					"slug": "white",
+					"name": "Weiß",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "night",
+					"name": "Nacht",
+					"color": "#0d0e10"
+				},
+				{
+					"slug": "tint",
+					"name": "Signalrot hell",
+					"color": "#ffe8e2"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "heading",
+					"name": "Display (Bricolage Grotesque)",
+					"fontFamily": "\"Bricolage Grotesque\", \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Bricolage Grotesque",
+							"fontStyle": "normal",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/bricolage-grotesque-latin-standard-normal.woff2"
+							],
+							"fontStretch": "75% 100%"
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Text (Inter)",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/inter-latin-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/inter-latin-wght-italic.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "ui",
+					"name": "Auszeichnung (Inter)",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"slug": "script",
+					"name": "Kalligrafie (Pinyon Script)",
+					"fontFamily": "\"Pinyon Script\", \"Snell Roundhand\", cursive",
+					"fontFace": [
+						{
+							"fontFamily": "Pinyon Script",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/pinyon-script-latin-400-normal.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Klein",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Normal",
+					"size": "1.125rem",
+					"fluid": {
+						"min": "1rem",
+						"max": "1.125rem"
+					}
+				},
+				{
+					"slug": "large",
+					"name": "Groß",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.5rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Sehr groß",
+					"size": "2.5rem",
+					"fluid": {
+						"min": "1.8rem",
+						"max": "2.5rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Riesig",
+					"size": "4.75rem",
+					"fluid": {
+						"min": "2.6rem",
+						"max": "4.75rem"
+					}
+				},
+				{
+					"slug": "display",
+					"name": "Display",
+					"size": "9rem",
+					"fluid": {
+						"min": "3.4rem",
+						"max": "9rem"
+					}
+				},
+				{
+					"slug": "poster",
+					"name": "Plakat",
+					"size": "14rem",
+					"fluid": {
+						"min": "4rem",
+						"max": "14rem"
+					}
+				}
+			]
+		},
+		"custom": {
+			"radius": {
+				"small": "10px",
+				"medium": "20px",
+				"large": "32px"
+			}
+		},
+		"shadow": {
+			"presets": [
+				{
+					"slug": "soft",
+					"name": "Weich",
+					"shadow": "0 1px 2px rgba(17,18,20,.06), 0 12px 32px -12px rgba(17,18,20,.18)"
+				},
+				{
+					"slug": "lifted",
+					"name": "Gehoben",
+					"shadow": "0 2px 4px rgba(17,18,20,.06), 0 32px 64px -24px rgba(17,18,20,.3)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--paper)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.6",
+			"fontWeight": "400"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontWeight": "700",
+					"lineHeight": "0.98",
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--display)",
+					"fontWeight": "800"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xx-large)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)",
+					"lineHeight": "1.05"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontWeight": "600",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.1em",
+					"lineHeight": "1.3"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--ink)"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--accent)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--ink)",
+					"text": "var(--wp--preset--color--white)"
+				},
+				"border": {
+					"radius": "999px",
+					"width": "0",
+					"style": "solid"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.85em",
+						"bottom": "0.85em",
+						"left": "1.5em",
+						"right": "1.5em"
+					}
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "0.9375rem",
+					"fontWeight": "600",
+					"letterSpacing": "0",
+					"lineHeight": "1.2"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--accent)",
+						"text": "var(--wp--preset--color--accent-contrast)"
+					}
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontSize": "0.8125rem"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--muted)"
+				}
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontSize": "0.9375rem",
+					"fontWeight": "500"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontWeight": "700"
+				}
+			},
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontSize": "var(--wp--preset--font-size--x-large)",
+					"fontWeight": "500",
+					"lineHeight": "1.15"
+				},
+				"border": {
+					"left": {
+						"color": "var(--wp--preset--color--accent)",
+						"width": "3px",
+						"style": "solid"
+					}
+				}
+			},
+			"core/table": {
+				"typography": {
+					"fontSize": "0.9375rem"
+				}
+			},
+			"core/image": {
+				"border": {
+					"radius": "var(--wp--custom--radius--medium)"
+				}
+			},
+			"core/list": {
+				"typography": {
+					"lineHeight": "1.6"
+				}
+			}
+		}
+	}
+}

@@ -7,7 +7,8 @@ Wiederverwendbares WordPress-System für hochwertige Websites, die schnell entst
 | Ordner | Was es ist | Wiederverwendbar? |
 |---|---|---|
 | `themes/starter-2` | **Aktuell.** Basis-Block-Theme v2: Design-Tokens, Scroll-Läufer, Laufband, Statement-Effekt, 3D-Karten, 3D-Szenen mit three.js | ja, für jedes Projekt |
-| `themes/tvfh-2` | **Aktuell.** Kind-Theme „TVFH 2 – Zeitung“ (benötigt `starter-2`) | Vorlage für das nächste Projekt |
+| `themes/tvfh-3` | **Aktuell.** Kind-Theme „TVFH 3 – Bewegung“ (benötigt `starter-2`): Intro mit Zoom in die Halle, bewegte Schrift, Scroll-Story, Damals/Heute-Regler, kalligrafische Akzente | Vorlage für das nächste Projekt |
+| `themes/tvfh-2` | Kind-Theme „TVFH 2 – Zeitung“, aufbewahrt | – |
 | `themes/starter`, `themes/tvfh` | Erste Version (v0.1), unverändert aufbewahrt | – |
 | `plugins/starter-mitgliedsanmeldung` | Anmeldeformular, das jede Anmeldung als Excel-Datei per E-Mail verschickt | ja |
 
@@ -16,9 +17,9 @@ Alles ist Standard-WordPress (Block-Theme, Website-Editor). Es gibt keinen Page-
 ## Auf dem Hosting installieren
 
 1. `bin/build-zips.sh` ausführen (oder die ZIPs aus dem Projektordner nehmen).
-2. In WordPress: **Design → Themes → Hochladen**: zuerst `starter-2.zip`, dann `tvfh-2.zip`. Danach **TVFH 2 – Zeitung** aktivieren.
+2. In WordPress: **Design → Themes → Hochladen**: zuerst `starter-2.zip`, dann `tvfh-3.zip`. Danach **TVFH 3 – Bewegung** aktivieren.
 3. **Plugins → Installieren → Hochladen**: `starter-mitgliedsanmeldung.zip` und aktivieren.
-4. Beim ersten Öffnen des Dashboards werden automatisch alle Seiten und das Hauptmenü angelegt. Bestehende Seiten werden nie überschrieben. Erneut auslösen: **Design → TVFH einrichten**.
+4. Beim ersten Öffnen des Dashboards werden automatisch alle Seiten und das Hauptmenü angelegt. Seiten, die schon von Hand bearbeitet wurden, werden nie überschrieben. Erneut auslösen: **Design → TVFH einrichten**.
 5. **Einstellungen → Mitgliedsanmeldung**: Empfänger-E-Mail eintragen.
 6. Empfohlen: Plugin **WP Mail SMTP** mit dem Vereins-Postfach, damit Mails zuverlässig ankommen.
 
@@ -27,7 +28,7 @@ Alles ist Standard-WordPress (Block-Theme, Website-Editor). Es gibt keinen Page-
 - **Texte und Bilder**: Seiten → Seite öffnen. Alle Inhalte sind normale Blöcke.
 - **Menü**: Design → Editor → Navigation → „Hauptmenü“.
 - **Kopf- und Fußbereich**: Design → Editor → Vorlagenteile.
-- **Farben und Schriften**: Design → Editor → Stile. Für dauerhafte Änderungen im Theme: `themes/tvfh-2/theme.json`.
+- **Farben und Schriften**: Design → Editor → Stile. Für dauerhafte Änderungen im Theme: `themes/tvfh-3/theme.json`.
 - **Neue Abschnitte**: Im Editor auf „+“ → Vorlagen → „Starter: Abschnitte“ bzw. „Starter: Ganze Seiten“.
 - **Block-Stile**: Gruppe/Spalte → Stile → „Karte“ oder „3D-Karte“; Bild → „Archivfoto“; Absatz → „Dachzeile“ / „Einleitung“.
 - **3D-Turnringe**: Block „Individuelles HTML“ auf der Startseite (`data-starter-scene="rings"`).
@@ -68,3 +69,11 @@ Voraussetzung: Node.js 20+. Dann `bin/dev.sh` und http://127.0.0.1:9400 öffnen 
 ## Lizenzen
 
 Code GPL-2.0-or-later. three.js (MIT), siehe `themes/starter/assets/vendor/three/LICENSE`.
+
+## TVFH 3 – Hinweise
+
+- **Fotos** sind Beispielbilder von Unsplash (freie Lizenz) und werden direkt von images.unsplash.com geladen. Vor dem Livegang durch eigene Fotos ersetzen: Bild anklicken → Ersetzen. Die Liste steht in `tvfh_img()` in `themes/tvfh-3/functions.php`.
+- **Intro**: erstes Bild = Turnhalle von außen, Cover-Block = Halle von innen (kann auch ein Video sein). Der Punkt, in den gezoomt wird, ist `--tvfh-door` (Standard `50% 68%`), z. B. unter Design → Editor → Stile → Zusätzliches CSS: `.tvfh-intro{--tvfh-door:45% 72%}`.
+- **Kalligrafie**: In Überschriften wird jedes *kursive* Wort in Handschrift gesetzt (Kursiv-Knopf im Editor). Absätze mit Stil „Kalligrafie“ ebenso.
+- **Bewegte Schrift**: Überschrift mit Stil „Bewegte Schrift“; jedes Wort steht in einer eigenen Zeile und dehnt sich beim Scrollen.
+- **Scroll-Story** und **Damals/Heute** sind normale Bild- und Textblöcke; Reihenfolge der Bilder = Reihenfolge der Abschnitte bzw. erstes Bild = damals.
