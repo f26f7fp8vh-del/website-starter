@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Zeichnung: Turner an den Ringen">
+  <path d="M96 0 L104 120 M204 0 L196 120"/>
+  <circle cx="104" cy="140" r="20"/><circle cx="196" cy="140" r="20"/>
+  <circle cx="150" cy="118" r="17" fill="#1b1a17"/>
+  <path d="M150 140 C 148 180, 150 210, 150 240" stroke="#c8331b" stroke-width="16"/>
+  <path d="M104 134 C 118 150, 134 150, 146 150 M196 134 C 182 150, 166 150, 154 150"/>
+  <path d="M150 238 C 140 280, 132 310, 126 352 M150 238 C 160 280, 168 310, 174 352"/>
+  <path d="M120 356 l14 2 M180 356 l-14 2"/>
+  <path d="M60 372 h180" stroke-width="2"/>
+  <path d="M40 190 q-14 6 -8 18 M262 190 q14 6 8 18 M30 230 q-10 4 -6 12 M270 236 q10 4 6 12" stroke-width="2" opacity=".6"/>
+</svg>

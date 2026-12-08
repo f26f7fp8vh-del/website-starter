@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Stempel: Turnen ist mehr">
+  <defs><path id="c" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+  <g fill="none" stroke="#c8331b" stroke-width="3"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="58" stroke-width="1.5"/></g>
+  <text font-family="Schibsted Grotesk, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="4.5" fill="#c8331b"><textPath href="#c">TURNEN IST MEHR ✖ FRIESEN HÖTTING ✖</textPath></text>
+  <text x="100" y="96" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#c8331b">Seit</text>
+  <text x="100" y="128" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#c8331b">[Jahr]</text>
+</svg>

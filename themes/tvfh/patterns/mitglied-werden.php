@@ -26,8 +26,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:heading -->
+<div class="wp-block-column" style="flex-basis:62%"><!-- wp:group {"className":"is-style-ticket","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-ticket"><!-- wp:heading -->
 <h2 class="wp-block-heading">Anmeldeformular</h2>
 <!-- /wp:heading -->
 

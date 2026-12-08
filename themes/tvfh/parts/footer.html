@@ -1,24 +1,27 @@
-<!-- wp:group {"tagName":"footer","backgroundColor":"ink","textColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}},"elements":{"link":{"color":{"text":"var:preset|color|paper"}}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<footer class="wp-block-group has-paper-color has-ink-background-color has-text-color has-background has-link-color" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"40%"} -->
-<div class="wp-block-column" style="flex-basis:40%"><!-- wp:site-title {"fontSize":"large"} /-->
+<!-- wp:group {"tagName":"footer","className":"tvfh-footer","backgroundColor":"night","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|30"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<footer class="wp-block-group tvfh-footer has-night-background-color has-background" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:group {"className":"is-style-marquee","backgroundColor":"accent","textColor":"accent-contrast","style":{"border":{"top":{"width":"0px"},"bottom":{"width":"0px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-marquee has-accent-contrast-color has-accent-background-color has-text-color has-background" style="border-top-width:0px;border-bottom-width:0px"><!-- wp:paragraph -->
+<p>Komm turnen <span class="tvfh-x">✖</span> Schnupperstunde gratis <span class="tvfh-x">✖</span> Für alle Generationen <span class="tvfh-x">✖</span></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
-<!-- wp:paragraph {"style":{"color":{"text":"#d9d1c3"}}} -->
-<p class="has-text-color" style="color:#d9d1c3">Turnen ist mehr. Seit [Gründungsjahr] bewegen wir Hötting, von den Kleinsten bis zu den Senior:innen.</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)"><!-- wp:columns {"className":"tvfh-cols-ruled","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|30"}}}} -->
+<div class="wp-block-columns tvfh-cols-ruled"><!-- wp:column {"width":"34%"} -->
+<div class="wp-block-column" style="flex-basis:34%"><!-- wp:site-title {"fontSize":"x-large"} /-->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Turnen, Gemeinschaft und ein Stück Hötting. Seit [Gründungsjahr] für alle Generationen.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-<p class="is-style-eyebrow">Kontakt</p>
+<p class="is-style-eyebrow">Adresse</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p>Friesen Hötting TurnVerein<br>Schulgasse 3a<br>6020 Innsbruck</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><a href="mailto:info@tvfh.at">info@tvfh.at</a></p>
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Schulgasse 3a<br>6020 Innsbruck<br><a href="mailto:info@tvfh.at">info@tvfh.at</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -27,8 +30,8 @@
 <p class="is-style-eyebrow">Verein</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><a href="/mitglied-werden/">Mitglied werden</a><br><a href="/kontakt/">Kontakt</a><br><a href="/impressum/">Impressum</a><br><a href="/datenschutz/">Datenschutz</a></p>
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><a href="/mitglied-werden/">Mitglied werden</a><br><a href="/angebot-programm/jahresprogramm/">Jahresprogramm</a><br><a href="/kontakt/">Kontakt</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -37,8 +40,8 @@
 <p class="is-style-eyebrow">Folge uns</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:social-links {"iconColor":"ink","iconColorValue":"#17181c","iconBackgroundColor":"paper","iconBackgroundColorValue":"#faf7f2","className":"is-style-default"} -->
-<ul class="wp-block-social-links has-icon-color has-icon-background-color is-style-default"><!-- wp:social-link {"url":"https://www.instagram.com/","service":"instagram"} /-->
+<!-- wp:social-links {"iconColor":"night","iconColorValue":"#13150e","iconBackgroundColor":"cream","iconBackgroundColorValue":"#f3e7c9","size":"has-small-icon-size"} -->
+<ul class="wp-block-social-links has-small-icon-size has-icon-color has-icon-background-color"><!-- wp:social-link {"url":"https://www.instagram.com/","service":"instagram"} /-->
 
 <!-- wp:social-link {"url":"https://www.facebook.com/","service":"facebook"} /-->
 
@@ -47,11 +50,22 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:separator {"style":{"color":{"background":"#3a3a40"}},"className":"is-style-wide"} -->
-<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background is-style-wide" style="background-color:#3a3a40;color:#3a3a40"/>
-<!-- /wp:separator -->
+<!-- wp:paragraph {"className":"tvfh-footer__claim","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<p class="tvfh-footer__claim" style="margin-top:var(--wp--preset--spacing--50)">Turnen ist mehr.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"style":{"color":{"text":"#a8a39b"}},"fontSize":"small"} -->
-<p class="has-text-color has-small-font-size" style="color:#a8a39b">© Friesen Hötting TurnVerein · ZVR-Zahl [ZVR]</p>
-<!-- /wp:paragraph --></footer>
+<!-- wp:group {"className":"tvfh-dateline","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}},"border":{"top":{"color":"var:preset|color|cream","width":"1px"},"bottom":{"color":"var:preset|color|cream","width":"1px"}}},"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<div class="wp-block-group tvfh-dateline" style="border-top-color:var(--wp--preset--color--cream);border-top-width:1px;border-bottom-color:var(--wp--preset--color--cream);border-bottom-width:1px;margin-top:var(--wp--preset--spacing--30)"><!-- wp:paragraph -->
+<p>© Friesen Hötting TurnVerein · ZVR [ZVR]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Gegründet [Jahr] in Hötting</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></footer>
 <!-- /wp:group -->

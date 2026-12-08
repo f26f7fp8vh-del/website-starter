@@ -31,6 +31,14 @@ Alles ist Standard-WordPress (Block-Theme, Website-Editor). Es gibt keinen Page-
 - **Block-Stile**: Gruppe/Spalte → Stile → „Karte“ oder „3D-Karte“; Bild → „Archivfoto“; Absatz → „Dachzeile“ / „Einleitung“.
 - **3D-Turnringe**: Block „Individuelles HTML“ auf der Startseite (`data-starter-scene="rings"`).
 
+## Designsprache (Version 0.2)
+
+- **Farben**: Papier `#e9e2d6`, Tinte `#1b1a17`, Nudl-Rot `#c8331b`, Nacht `#13150e`, Creme `#f3e7c9`.
+- **Schriften** (lokal eingebunden, OFL-lizenziert): Instrument Serif (Display), Newsreader (Text), Schibsted Grotesk (Auszeichnung), UnifrakturMaguntia (Zeitungskopf).
+- **Elemente**: Datumszeile mit Haarlinien, invertierte Balken-Überschriften, Inline-Etiketten (`<mark class="tvfh-tag">`), gestrichelte Tickets, Zeitungsausschnitte, Fraktur-Zeitungskopf, Stempel, Tuschezeichnungen, Laufband, Statement-Text, der sich beim Scrollen einfärbt.
+- **Scroll-Läufer**: Männchen über dem Kopfbereich, das mit dem Lesefortschritt über Hürde, Sprungkasten, Schwebebalken und Bock bis zur Zielflagge läuft. Hindernisse und Positionen in `themes/tvfh/functions.php` (`starter-runner`).
+- Inspiration: Editorial-Look moderner Portfolio- und Boutique-Websites sowie die Tradition der Höttinger Faschingszeitung (Zeitungskopf, Tuschezeichnung, Mundart-Schlagzeilen). Es werden keine fremden Logos oder Grafiken übernommen.
+
 ## Corporate Design einsetzen (wenn es fertig ist)
 
 In `themes/tvfh/theme.json` die Platzhalter ersetzen:

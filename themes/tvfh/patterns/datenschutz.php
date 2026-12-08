@@ -6,7 +6,8 @@
  * Description: Grundgerüst nach DSGVO. Vor Veröffentlichung prüfen und an Hosting und Plugins anpassen.
  */
 ?>
-<!-- wp:paragraph {"className":"is-style-lead"} -->
+<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-lead"} -->
 <p class="is-style-lead">Der Schutz deiner persönlichen Daten ist uns wichtig. Wir verarbeiten deine Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, DSG).</p>
 <!-- /wp:paragraph -->
 
@@ -56,4 +57,5 @@
 
 <!-- wp:paragraph -->
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Wende dich dazu an info@tvfh.at. Beschwerden kannst du bei der Österreichischen Datenschutzbehörde (www.dsb.gv.at) einbringen.</p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->

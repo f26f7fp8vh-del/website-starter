@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Zeichnung: Kind im Handstand">
+  <path d="M96 16 C 100 50, 104 80, 108 110 M124 16 C 120 50, 116 80, 112 110"/>
+  <path d="M90 14 l12 -4 M130 14 l-12 -4"/>
+  <path d="M110 108 C 110 140, 110 160, 110 186" stroke="#c8331b" stroke-width="18"/>
+  <path d="M110 186 C 96 210, 90 236, 86 266 M110 186 C 124 210, 130 236, 134 266"/>
+  <path d="M74 268 h24 M122 268 h24"/>
+  <circle cx="110" cy="214" r="15" fill="#1b1a17"/>
+  <path d="M30 274 C 80 268, 140 268, 190 274" stroke-width="2"/>
+  <path d="M60 60 q-10 -4 -14 6 M160 60 q10 -4 14 6 M52 100 q-8 -2 -10 6" stroke-width="2" opacity=".6"/>
+</svg>

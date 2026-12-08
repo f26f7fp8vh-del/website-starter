@@ -12,8 +12,8 @@
 <p class="is-style-lead">Du hast Fragen zu unseren Turnstunden, zur Mitgliedschaft oder zum Vereinshaus? Wir freuen uns auf deine Nachricht.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-card"><!-- wp:heading {"level":3} -->
+<!-- wp:group {"className":"is-style-ticket","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-ticket"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Friesen Hötting TurnVerein</h3>
 <!-- /wp:heading -->
 
