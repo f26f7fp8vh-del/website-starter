@@ -167,6 +167,112 @@
 		}
 	} );
 
+	/* ---------- Karten (Zwei-Klick-Lösung: Google Maps lädt erst nach Zustimmung) ---------- */
+	const mapsOk = () => {
+		try {
+			return localStorage.getItem( 'tvfh-maps' ) === 'ok';
+		} catch ( e ) {
+			return false;
+		}
+	};
+	const maps = [ ...document.querySelectorAll( '.tvfh-map' ) ];
+	function loadMap( box, address ) {
+		const frame = document.createElement( 'iframe' );
+		frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent( address ) + '&z=16&hl=de&output=embed';
+		frame.title = 'Karte: ' + address;
+		frame.loading = 'lazy';
+		frame.referrerPolicy = 'no-referrer-when-downgrade';
+		box.querySelector( '.tvfh-map__stage' ).replaceChildren( frame );
+		box.classList.add( 'is-loaded' );
+	}
+	maps.forEach( ( box ) => {
+		const p = box.querySelector( '.tvfh-map__address' ) || box.querySelector( 'p' );
+		const address = ( p ? p.textContent : '' ).trim();
+		if ( ! address ) return;
+		const q = encodeURIComponent( address );
+		const stage = document.createElement( 'div' );
+		stage.className = 'tvfh-map__stage';
+		const consent = document.createElement( 'div' );
+		consent.className = 'tvfh-map__consent';
+		const pin = document.createElement( 'span' );
+		pin.className = 'tvfh-map__pin';
+		pin.setAttribute( 'aria-hidden', 'true' );
+		const btn = document.createElement( 'button' );
+		btn.type = 'button';
+		btn.className = 'wp-element-button tvfh-map__btn';
+		btn.textContent = 'Karte anzeigen';
+		const note = document.createElement( 'small' );
+		note.textContent = 'Dabei wird eine Verbindung zu Google Maps hergestellt.';
+		consent.append( pin, btn, note );
+		stage.append( consent );
+		const links = document.createElement( 'p' );
+		links.className = 'tvfh-map__links';
+		links.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + q + '">Route planen</a><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=' + q + '">In OpenStreetMap öffnen</a>';
+		box.append( stage, links );
+		btn.addEventListener( 'click', () => {
+			try {
+				localStorage.setItem( 'tvfh-maps', 'ok' );
+			} catch ( e ) {}
+			maps.forEach( ( m ) => m.querySelector( '.tvfh-map__stage' ) && loadMap( m, ( m.querySelector( '.tvfh-map__address' ) || m.querySelector( 'p' ) ).textContent.trim() ) );
+		} );
+		if ( mapsOk() ) loadMap( box, address );
+	} );
+
+	/* ---------- Website einbetten ---------- */
+	document.querySelectorAll( '.tvfh-embed' ).forEach( ( box ) => {
+		const a = box.querySelector( 'a[href]' );
+		if ( ! a ) return;
+		let url;
+		try {
+			url = new URL( a.getAttribute( 'href' ), location.href );
+		} catch ( e ) {
+			return;
+		}
+		const shell = document.createElement( 'div' );
+		shell.className = 'tvfh-embed__shell';
+		const bar = document.createElement( 'div' );
+		bar.className = 'tvfh-embed__bar';
+		const stage = document.createElement( 'div' );
+		stage.className = 'tvfh-embed__stage';
+		if ( ! /^https?:$/.test( url.protocol ) || url.origin === location.origin ) {
+			bar.innerHTML = '<span></span><span></span><span></span><b>Website des Vereinshauses</b>';
+			stage.innerHTML = '<p class="tvfh-embed__empty">Hier erscheint die Website des Vereinshauses, sobald im Editor der Link eingetragen ist.</p>';
+			shell.append( bar, stage );
+			box.append( shell );
+			box.classList.add( 'is-empty' );
+			return;
+		}
+		bar.innerHTML = '<span></span><span></span><span></span>';
+		const host = document.createElement( 'b' );
+		host.textContent = url.host;
+		const open = document.createElement( 'a' );
+		open.href = url.href;
+		open.target = '_blank';
+		open.rel = 'noopener';
+		open.textContent = 'In neuem Tab öffnen ↗';
+		bar.append( host, open );
+		const btn = document.createElement( 'button' );
+		btn.type = 'button';
+		btn.className = 'wp-element-button';
+		btn.textContent = 'Website hier anzeigen';
+		const note = document.createElement( 'small' );
+		note.textContent = 'Dabei wird eine Verbindung zu ' + url.host + ' hergestellt.';
+		const consent = document.createElement( 'div' );
+		consent.className = 'tvfh-embed__consent';
+		consent.append( btn, note );
+		stage.append( consent );
+		shell.append( bar, stage );
+		box.append( shell );
+		btn.addEventListener( 'click', () => {
+			const frame = document.createElement( 'iframe' );
+			frame.src = url.href;
+			frame.title = a.textContent.trim() || url.host;
+			frame.loading = 'lazy';
+			stage.replaceChildren( frame );
+			box.classList.add( 'is-loaded' );
+		} );
+	} );
+
 	run();
 	// Schriften/Bilder verändern Höhen → einmal nachrechnen
 	window.addEventListener( 'load', request );

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TVFH_VERSION', '0.3.0' );
+define( 'TVFH_VERSION', '0.3.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_editor_style( 'assets/css/tvfh.css' );

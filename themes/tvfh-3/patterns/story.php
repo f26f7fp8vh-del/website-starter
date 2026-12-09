@@ -11,7 +11,7 @@ $tvfh_steps = array(
 	array( 'jugend', 'Jugend', 'Saltos, Handstand und Parkour-Elemente mit Freund:innen. Für alle, die mehr wollen als Schulturnen.', '/angebot-programm/jugend/' ),
 	array( 'erwachsene', 'Erwachsene', 'Ringe, Reck und funktionelles Training nach Feierabend. Ob Wiedereinstieg oder Studium nebenbei: Du bist willkommen.', '/angebot-programm/erwachsene/' ),
 	array( 'senioren', 'Senioren', 'Fit und beweglich bleiben in guter Gesellschaft, mit Übungen, die Spaß machen und guttun.', '/angebot-programm/senioren/' ),
-	array( 'leistung', 'Leistungszentrum', 'Für Talente, die sich im Wettkampf messen wollen, mit gezieltem Training und erfahrenen Trainer:innen.', '/angebot-programm/leistungszentrum/' ),
+	array( 'leistung', 'Leistungszentrum', 'Für Talente, die sich im Wettkampf messen wollen, mit gezieltem Training und erfahrenen Trainer:innen.', '/unser-verein/vereinsstaette/#leistungszentrum' ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"tvfh-section tvfh-story","layout":{"type":"constrained","contentSize":"1360px"}} -->

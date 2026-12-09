@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const TVFH_SETUP_OPTION = 'tvfh3_setup_version';
-const TVFH_SETUP_VERSION = '1';
+const TVFH_SETUP_VERSION = '2';
 
 /**
  * Seitenstruktur. Reihenfolge = Reihenfolge im Menü.
@@ -30,7 +30,7 @@ function tvfh_sitemap() {
 				array( 'slug' => 'vereinsgeschichte', 'title' => 'Vereinsgeschichte', 'patterns' => array( 'geschichte' ) ),
 				array( 'slug' => 'leitbild', 'title' => 'Leitbild', 'patterns' => array( 'leitbild' ) ),
 				array( 'slug' => 'unser-team', 'title' => 'Unser Team', 'patterns' => array( 'team' ) ),
-				array( 'slug' => 'vereinshaus', 'title' => 'Vereinshaus', 'patterns' => array( 'text-bild' ), 'replace' => array( '[Thema]' => 'unser Vereinshaus' ) ),
+				array( 'slug' => 'vereinsstaette', 'title' => 'Vereinsstätte', 'patterns' => array( 'vereinsstaette', 'cta-mitglied' ) ),
 			),
 		),
 		array(
@@ -42,7 +42,6 @@ function tvfh_sitemap() {
 				array( 'slug' => 'jugend', 'title' => 'Jugend', 'patterns' => array( 'gruppe' ), 'replace' => $group( 'Jugend', 'jugend' ) ),
 				array( 'slug' => 'erwachsene', 'title' => 'Erwachsene', 'patterns' => array( 'gruppe' ), 'replace' => $group( 'Erwachsene', 'erwachsene' ) ),
 				array( 'slug' => 'senioren', 'title' => 'Senioren', 'patterns' => array( 'gruppe' ), 'replace' => $group( 'Senioren', 'senioren' ) ),
-				array( 'slug' => 'leistungszentrum', 'title' => 'Leistungszentrum', 'patterns' => array( 'text-bild', 'cta-mitglied' ), 'replace' => array( '[Thema]' => 'unser Leistungszentrum', esc_url( tvfh_img( 'ringe' ) ) => esc_url( tvfh_img( 'leistung' ) ) ) ),
 				array( 'slug' => 'ausfluege', 'title' => 'Ausflüge', 'patterns' => array( 'ausfluege' ) ),
 				array( 'slug' => 'jahresprogramm', 'title' => 'Jahresprogramm', 'patterns' => array( 'jahresprogramm' ) ),
 			),
@@ -158,9 +157,65 @@ function tvfh_create_navigation( $tree ) {
 	);
 }
 
+/**
+ * Seit Setup 2: Vereinshaus und Leistungszentrum sind auf der Seite "Vereinsstätte" zusammengefasst.
+ * Die alten Seiten werden zu Entwürfen (nicht gelöscht), das Menü wird angepasst.
+ */
+function tvfh_migrate_vereinsstaette() {
+	$new = get_page_by_path( 'unser-verein/vereinsstaette', OBJECT, 'page' );
+	$old = array();
+	foreach ( array( 'unser-verein/vereinshaus', 'angebot-programm/leistungszentrum' ) as $path ) {
+		$page = get_page_by_path( $path, OBJECT, 'page' );
+		if ( $page ) {
+			$old[] = $page->ID;
+			if ( 'publish' === $page->post_status ) {
+				wp_update_post( array( 'ID' => $page->ID, 'post_status' => 'draft' ) );
+			}
+		}
+	}
+	$nav = get_posts( array( 'post_type' => 'wp_navigation', 'title' => 'Hauptmenü', 'post_status' => 'publish', 'numberposts' => 1 ) );
+	if ( ! $nav || ! $new ) {
+		return;
+	}
+	$parent = (int) $new->post_parent;
+	$blocks = tvfh_nav_filter( parse_blocks( $nav[0]->post_content ), $old, $parent, $new->ID );
+	$content = serialize_blocks( $blocks );
+	if ( $content !== $nav[0]->post_content ) {
+		wp_update_post( array( 'ID' => $nav[0]->ID, 'post_content' => wp_slash( $content ) ) );
+	}
+}
+
+function tvfh_nav_filter( $blocks, $remove, $parent, $add ) {
+	$out = array();
+	foreach ( $blocks as $block ) {
+		$id = (int) ( $block['attrs']['id'] ?? 0 );
+		if ( $id && in_array( $id, $remove, true ) ) {
+			continue;
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			$inner   = tvfh_nav_filter( $block['innerBlocks'], $remove, $parent, $add );
+			$has_add = (bool) array_filter( $inner, fn( $b ) => (int) ( $b['attrs']['id'] ?? 0 ) === $add );
+			if ( 'core/navigation-submenu' === $block['blockName'] && $id === $parent && ! $has_add ) {
+				$inner[] = array(
+					'blockName'    => 'core/navigation-link',
+					'attrs'        => array( 'label' => get_the_title( $add ), 'type' => 'page', 'id' => $add, 'url' => get_permalink( $add ), 'kind' => 'post-type' ),
+					'innerBlocks'  => array(),
+					'innerHTML'    => '',
+					'innerContent' => array(),
+				);
+			}
+			$block['innerBlocks']  = $inner;
+			$block['innerContent'] = array_merge( array( "\n" ), array_merge( ...array_map( fn() => array( null, "\n" ), $inner ) ) );
+		}
+		$out[] = $block;
+	}
+	return $out;
+}
+
 function tvfh_run_setup() {
 	$tree = tvfh_create_pages( tvfh_sitemap() );
 	tvfh_create_navigation( $tree );
+	tvfh_migrate_vereinsstaette();
 
 	$name = get_option( 'blogname' );
 	if ( '' === $name || in_array( $name, array( 'My WordPress Website', 'Meine WordPress-Website', 'My WordPress Blog', 'My Blog' ), true ) ) {

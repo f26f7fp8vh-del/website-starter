@@ -14,6 +14,6 @@
 echo tvfh_card( 'damals', 'Vereinsgeschichte', 'Von der Gründung bis heute: damals und heute im Vergleich.', '/unser-verein/vereinsgeschichte/' ); // phpcs:ignore
 echo tvfh_card( 'jugend', 'Leitbild', 'Wofür wir stehen und was uns wichtig ist.', '/unser-verein/leitbild/' ); // phpcs:ignore
 echo tvfh_card( 'erwachsene', 'Unser Team', 'Vorstand und Trainer:innen stellen sich vor.', '/unser-verein/unser-team/' ); // phpcs:ignore
-echo tvfh_card( 'ringe', 'Vereinshaus', 'Unser Zuhause in Hötting, auch zum Mieten.', '/unser-verein/vereinshaus/' ); // phpcs:ignore
+echo tvfh_card( 'ringe', 'Vereinsstätte', 'Vereinshaus und Leistungszentrum: wo wir turnen und trainieren.', '/unser-verein/vereinsstaette/' ); // phpcs:ignore
 ?></div>
 <!-- /wp:group -->

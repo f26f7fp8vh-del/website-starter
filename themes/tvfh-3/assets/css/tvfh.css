@@ -616,3 +616,60 @@ p { text-wrap: pretty; }
 	.tvfh-compare { aspect-ratio: 4 / 5; }
 	.tvfh-compare.alignwide { aspect-ratio: 4 / 5; }
 }
+
+/* ---------- Vereinsstätte: Orte, Karten, eingebettete Website ----------- */
+.tvfh-jump { margin-top: var(--wp--preset--spacing--30) !important; }
+.tvfh-place {
+	scroll-margin-top: calc(var(--tvfh-top) + var(--tvfh-head-h, 76px) + 1rem);
+	padding-top: var(--wp--preset--spacing--60);
+	margin-top: var(--wp--preset--spacing--50) !important;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+.tvfh-place .is-style-script { margin-bottom: -.2em; }
+.tvfh-place h2 { margin-top: 0; }
+.tvfh-place__where { margin-top: var(--wp--preset--spacing--40) !important; align-items: stretch !important; }
+.tvfh-facts { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1rem; box-sizing: border-box; }
+.tvfh-facts p { margin: 0; }
+
+.tvfh-map { position: relative; border-radius: var(--tvfh-r); overflow: hidden; background: var(--wp--preset--color--surface); }
+.tvfh-map__address {
+	position: absolute; z-index: 2; left: 1rem; top: 1rem; margin: 0 !important;
+	background: #fff; padding: .45rem .9rem; border-radius: 999px; font-weight: 600; font-size: .9375rem;
+	box-shadow: var(--wp--preset--shadow--soft);
+}
+.tvfh-map.is-loaded .tvfh-map__address { display: none; }
+.tvfh-map__stage { aspect-ratio: 16 / 10; min-height: 300px; position: relative; }
+.tvfh-map__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tvfh-map__consent {
+	position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; text-align: center; padding: 1.5rem;
+	/* gezeichnete Stadtplan-Andeutung statt eines geladenen Kartenbilds */
+	background:
+		radial-gradient(circle at 50% 46%, rgba(255,74,43,.14) 0 70px, transparent 71px),
+		linear-gradient(28deg, transparent 47%, #fff 47% 50%, transparent 50%),
+		linear-gradient(-62deg, transparent 58%, #fff 58% 60.5%, transparent 60.5%),
+		linear-gradient(90deg, transparent 31%, rgba(255,255,255,.8) 31% 32.5%, transparent 32.5%),
+		linear-gradient(0deg, transparent 70%, rgba(255,255,255,.8) 70% 71.5%, transparent 71.5%),
+		#e9e6df;
+}
+.tvfh-map__consent small { color: var(--wp--preset--color--muted); max-width: 30ch; }
+.tvfh-map__pin { width: 34px; height: 34px; background: var(--wp--preset--color--accent); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 8px 18px rgba(255,74,43,.35); position: relative; }
+.tvfh-map__pin::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #fff; }
+.tvfh-map__btn, .tvfh-embed__consent button { cursor: pointer; border: 0; }
+.tvfh-map__links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 !important; padding: .9rem 1.1rem; background: #fff; border: 1px solid var(--wp--preset--color--line); border-top: 0; border-radius: 0 0 var(--tvfh-r) var(--tvfh-r); font-size: .9375rem; font-weight: 600; }
+.tvfh-map__links a { text-decoration: none; }
+.tvfh-map__links a::after { content: " ↗"; color: var(--wp--preset--color--accent); }
+.tvfh-map:has(.tvfh-map__links) { overflow: visible; background: none; }
+.tvfh-map:has(.tvfh-map__links) .tvfh-map__stage { border-radius: var(--tvfh-r) var(--tvfh-r) 0 0; overflow: hidden; background: var(--wp--preset--color--surface); }
+
+.tvfh-embed > p { margin: 0; }
+.tvfh-embed:has(.tvfh-embed__shell) > p { display: none; }
+.tvfh-embed__shell { border: 1px solid var(--wp--preset--color--line); border-radius: 20px; overflow: hidden; box-shadow: var(--wp--preset--shadow--soft); background: #fff; }
+.tvfh-embed__bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; background: var(--wp--preset--color--surface); font-size: .875rem; }
+.tvfh-embed__bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--wp--preset--color--line); }
+.tvfh-embed__bar b { margin-left: .6rem; font-weight: 600; flex: 1; }
+.tvfh-embed__bar a { font-weight: 600; text-decoration: none; }
+.tvfh-embed__stage { position: relative; height: min(78vh, 760px); }
+.tvfh-embed.is-empty .tvfh-embed__stage { height: 240px; }
+.tvfh-embed__stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tvfh-embed__consent, .tvfh-embed__empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .7rem; text-align: center; padding: 1.5rem; margin: 0; color: var(--wp--preset--color--muted); }
+.editor-styles-wrapper .tvfh-map__address { position: static; display: inline-block; margin: 1rem !important; }

@@ -15,7 +15,7 @@ echo tvfh_card( 'kinder', 'Kinder', 'Spielerisch turnen, springen und balanciere
 echo tvfh_card( 'jugend', 'Jugend', 'Geräteturnen, Saltos und Akrobatik mit Freund:innen.', '/angebot-programm/jugend/' ); // phpcs:ignore
 echo tvfh_card( 'erwachsene', 'Erwachsene', 'Ringe, Reck und Fitness nach Feierabend.', '/angebot-programm/erwachsene/' ); // phpcs:ignore
 echo tvfh_card( 'senioren', 'Senioren', 'Fit und beweglich bleiben in guter Gesellschaft.', '/angebot-programm/senioren/' ); // phpcs:ignore
-echo tvfh_card( 'leistung', 'Leistungszentrum', 'Gezieltes Training für Wettkampf-Talente.', '/angebot-programm/leistungszentrum/' ); // phpcs:ignore
+echo tvfh_card( 'leistung', 'Leistungszentrum', 'Gezieltes Training für Wettkampf-Talente.', '/unser-verein/vereinsstaette/#leistungszentrum' ); // phpcs:ignore
 echo tvfh_card( 'berge', 'Ausflüge', 'Wandern, Turnfeste und Trainingslager.', '/angebot-programm/ausfluege/' ); // phpcs:ignore
 echo tvfh_card( 'halle', 'Jahresprogramm', 'Alle Termine des Vereinsjahres auf einen Blick.', '/angebot-programm/jahresprogramm/' ); // phpcs:ignore
 ?></div>
