@@ -27,3 +27,14 @@
 .sma-success { border-left: 4px solid #2e7d32; background: #edf7ee; padding: 1.25rem 1.5rem; border-radius: 8px; }
 .sma-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .js .sma-minor[hidden] { display: none; }
+.sma-dob__row { display: grid; grid-template-columns: 4.5rem 1fr 6rem; gap: .6rem; margin-top: .35rem; }
+.sma-dob__row label { display: flex; flex-direction: column; gap: .25rem; }
+.sma-dob__row label span { font-size: .8rem; opacity: .7; }
+.sma-dob__row input { text-align: center; }
+.sma-dob__age { font-size: .875rem; margin: .4rem 0 0; min-height: 1.2em; opacity: .8; }
+.sma-dob__age.is-warning { color: #b3261e; opacity: 1; }
+.sma-subhead { margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--sma-line); gap: .1rem; }
+.sma-subhead p { margin: 0; }
+.sma-subhead__title { font-weight: 700; font-size: 1.05rem; }
+.sma-subhead__hint { font-size: .875rem; opacity: .75; }
+.sma-minor > label::after { content: " *"; color: var(--sma-accent); }

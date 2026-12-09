@@ -13,16 +13,16 @@ function sma_fields() {
 	$fields = array(
 		'vorname'       => array( 'label' => 'Vorname', 'type' => 'text', 'required' => true, 'autocomplete' => 'given-name', 'half' => true ),
 		'nachname'      => array( 'label' => 'Nachname', 'type' => 'text', 'required' => true, 'autocomplete' => 'family-name', 'half' => true ),
-		'geburtsdatum'  => array( 'label' => 'Geburtsdatum', 'type' => 'date', 'required' => true, 'autocomplete' => 'bday', 'half' => true ),
+		'geburtsdatum'  => array( 'label' => 'Geburtsdatum', 'type' => 'dob', 'required' => true, 'half' => true ),
 		'geschlecht'    => array( 'label' => 'Geschlecht', 'type' => 'select', 'options' => array( 'weiblich', 'männlich', 'divers', 'keine Angabe' ), 'half' => true ),
 		'strasse'       => array( 'label' => 'Straße und Hausnummer', 'type' => 'text', 'required' => true, 'autocomplete' => 'street-address' ),
 		'plz'           => array( 'label' => 'PLZ', 'type' => 'text', 'required' => true, 'autocomplete' => 'postal-code', 'third' => true, 'pattern' => '[0-9A-Za-z \-]{3,10}' ),
 		'ort'           => array( 'label' => 'Ort', 'type' => 'text', 'required' => true, 'autocomplete' => 'address-level2', 'twothirds' => true ),
 		'email'         => array( 'label' => 'E-Mail', 'type' => 'email', 'required' => true, 'autocomplete' => 'email', 'half' => true ),
 		'telefon'       => array( 'label' => 'Telefon', 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel', 'half' => true ),
-		'angebot'       => array( 'label' => 'Gewünschtes Angebot', 'type' => 'select', 'required' => true, 'options' => sma_groups(), 'half' => true ),
-		'eintritt'      => array( 'label' => 'Gewünschter Eintritt', 'type' => 'date', 'half' => true ),
-		'erziehungsberechtigt' => array( 'label' => 'Erziehungsberechtigte Person (bei unter 18 Jahren)', 'type' => 'text', 'minor' => true ),
+		'angebot'       => array( 'label' => 'Gewünschtes Angebot', 'type' => 'select', 'required' => true, 'options' => sma_groups() ),
+		'erz_vorname'   => array( 'label' => 'Vorname', 'export' => 'Erziehungsberechtigte:r Vorname', 'heading' => 'Erziehungsberechtigte Person', 'hint' => 'Weil das Mitglied noch nicht 18 ist.', 'type' => 'text', 'minor' => true, 'half' => true ),
+		'erz_nachname'  => array( 'label' => 'Nachname', 'export' => 'Erziehungsberechtigte:r Nachname', 'type' => 'text', 'minor' => true, 'half' => true ),
 		'anmerkung'     => array( 'label' => 'Anmerkungen (z. B. gesundheitliche Hinweise)', 'type' => 'textarea' ),
 		'foto'          => array( 'label' => 'Fotos dürfen auf Website und Social Media veröffentlicht werden', 'type' => 'radio', 'options' => array( 'ja', 'nein' ), 'required' => true ),
 		'datenschutz'   => array( 'label' => 'Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Daten zur Mitgliederverwaltung einverstanden.', 'type' => 'checkbox', 'required' => true ),
@@ -97,6 +97,10 @@ function sma_render_form() {
 			$aria = isset( $errors[ $key ] ) ? ' aria-invalid="true" aria-describedby="' . esc_attr( $id ) . '-err"' : '';
 			$star = $req ? ' <span class="sma-req" aria-hidden="true">*</span>' : '';
 
+			if ( ! empty( $f['heading'] ) ) {
+				echo '<div class="sma-field sma-subhead' . ( ! empty( $f['minor'] ) ? ' sma-minor' : '' ) . '"><p class="sma-subhead__title">' . esc_html( $f['heading'] ) . '</p>'
+					. ( ! empty( $f['hint'] ) ? '<p class="sma-subhead__hint">' . esc_html( $f['hint'] ) . '</p>' : '' ) . '</div>';
+			}
 			echo '<div class="' . esc_attr( $class ) . '">';
 			switch ( $f['type'] ) {
 				case 'select':
@@ -106,6 +110,21 @@ function sma_render_form() {
 						echo '<option' . selected( $value, $opt, false ) . '>' . esc_html( $opt ) . '</option>';
 					}
 					echo '</select>';
+					break;
+				case 'dob':
+					// Drei einfache Felder statt Kalender: schneller und auf jedem Gerät gleich.
+					$parts = array_pad( explode( '-', (string) $value ), 3, '' );
+					list( $y, $m, $d ) = $parts;
+					$months = array( 'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember' );
+					echo '<fieldset id="' . esc_attr( $id ) . '" class="sma-dob"' . $aria . '><legend>' . esc_html( $f['label'] ) . $star . '</legend><div class="sma-dob__row">';
+					echo '<label class="sma-dob__day"><span>Tag</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="TT" autocomplete="bday-day" name="' . esc_attr( $name ) . '[t]" value="' . esc_attr( $d === '' ? '' : (int) $d ) . '"' . ( $req ? ' required' : '' ) . '></label>';
+					echo '<label class="sma-dob__month"><span>Monat</span><select autocomplete="bday-month" name="' . esc_attr( $name ) . '[m]"' . ( $req ? ' required' : '' ) . '><option value="">Monat</option>';
+					foreach ( $months as $i => $mn ) {
+						echo '<option value="' . ( $i + 1 ) . '"' . selected( (int) $m, $i + 1, false ) . '>' . esc_html( $mn ) . '</option>';
+					}
+					echo '</select></label>';
+					echo '<label class="sma-dob__year"><span>Jahr</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="JJJJ" autocomplete="bday-year" name="' . esc_attr( $name ) . '[j]" value="' . esc_attr( $y ) . '"' . ( $req ? ' required' : '' ) . '></label>';
+					echo '</div><p class="sma-dob__age" aria-live="polite"></p></fieldset>';
 					break;
 				case 'textarea':
 					echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . $star . '</label>';
@@ -158,6 +177,28 @@ function sma_age( $date ) {
 	return (int) $d->diff( new DateTime( 'today' ) )->y;
 }
 
+/**
+ * Tag/Monat/Jahr aus drei Feldern zu Y-m-d. Unvollständige Eingaben bleiben erhalten,
+ * damit das Formular sie nach einem Fehler wieder anzeigt.
+ */
+function sma_dob_value( array $p ) {
+	$d = preg_replace( '/\D/', '', (string) ( $p['t'] ?? '' ) );
+	$m = preg_replace( '/\D/', '', (string) ( $p['m'] ?? '' ) );
+	$y = preg_replace( '/\D/', '', (string) ( $p['j'] ?? '' ) );
+	if ( '' === $d && '' === $m && '' === $y ) {
+		return '';
+	}
+	if ( strlen( $y ) === 2 ) { // "15" → 2015, "85" → 1985
+		$y = ( (int) $y > (int) gmdate( 'y' ) ? '19' : '20' ) . $y;
+	}
+	return sprintf( '%s-%s-%s', $y, '' === $m ? '' : str_pad( $m, 2, '0', STR_PAD_LEFT ), '' === $d ? '' : str_pad( $d, 2, '0', STR_PAD_LEFT ) );
+}
+
+function sma_valid_date( $date ) {
+	$d = DateTime::createFromFormat( '!Y-m-d', (string) $date );
+	return $d && $d->format( 'Y-m-d' ) === $date;
+}
+
 function sma_format_date( $date ) {
 	$d = DateTime::createFromFormat( '!Y-m-d', (string) $date );
 	return $d ? $d->format( 'd.m.Y' ) : (string) $date;
@@ -190,6 +231,11 @@ add_action( 'template_redirect', function () {
 
 	foreach ( $fields as $key => $f ) {
 		$v = $raw[ $key ] ?? '';
+		if ( 'dob' === $f['type'] ) {
+			$v = sma_dob_value( is_array( $v ) ? $v : array() );
+		} elseif ( is_array( $v ) ) {
+			$v = '';
+		}
 		$v = 'textarea' === $f['type'] ? sanitize_textarea_field( $v ) : sanitize_text_field( $v );
 		$values[ $key ] = mb_substr( $v, 0, 2000 );
 
@@ -206,7 +252,7 @@ add_action( 'template_redirect', function () {
 		if ( 'email' === $f['type'] && ! is_email( $values[ $key ] ) ) {
 			$errors[ $key ] = 'Bitte gib eine gültige E-Mail-Adresse an.';
 		}
-		if ( 'date' === $f['type'] && ! DateTime::createFromFormat( '!Y-m-d', $values[ $key ] ) ) {
+		if ( in_array( $f['type'], array( 'date', 'dob' ), true ) && ! sma_valid_date( $values[ $key ] ) ) {
 			$errors[ $key ] = $f['label'] . ': Bitte ein gültiges Datum angeben.';
 		}
 		if ( in_array( $f['type'], array( 'select', 'radio' ), true ) && ! in_array( $values[ $key ], $f['options'], true ) ) {
@@ -218,8 +264,12 @@ add_action( 'template_redirect', function () {
 		$age = sma_age( $values['geburtsdatum'] );
 		if ( null === $age || $age > 120 || strtotime( $values['geburtsdatum'] ) > time() ) {
 			$errors['geburtsdatum'] = 'Bitte prüfe das Geburtsdatum.';
-		} elseif ( $age < 18 && isset( $fields['erziehungsberechtigt'] ) && '' === $values['erziehungsberechtigt'] ) {
-			$errors['erziehungsberechtigt'] = 'Bei Minderjährigen bitte eine erziehungsberechtigte Person angeben.';
+		} elseif ( $age < 18 ) {
+			foreach ( $fields as $key => $f ) {
+				if ( ! empty( $f['minor'] ) && '' === $values[ $key ] ) {
+					$errors[ $key ] = ( $f['export'] ?? $f['label'] ) . ': Bei unter 18 Jahren bitte ausfüllen.';
+				}
+			}
 		}
 	}
 
@@ -257,8 +307,8 @@ function sma_send( array $values ) {
 	$header = array( 'Eingang' );
 	$row    = array( wp_date( 'd.m.Y H:i' ) );
 	foreach ( $fields as $key => $f ) {
-		$header[] = 'datenschutz' === $key ? 'Datenschutz bestätigt' : ( 'foto' === $key ? 'Foto-Einwilligung' : $f['label'] );
-		$row[]    = 'date' === $f['type'] ? sma_format_date( $values[ $key ] ) : $values[ $key ];
+		$header[] = 'datenschutz' === $key ? 'Datenschutz bestätigt' : ( 'foto' === $key ? 'Foto-Einwilligung' : ( $f['export'] ?? $f['label'] ) );
+		$row[]    = in_array( $f['type'], array( 'date', 'dob' ), true ) ? sma_format_date( $values[ $key ] ) : $values[ $key ];
 	}
 
 	$base = sanitize_file_name( 'Mitgliedsanmeldung_' . remove_accents( $values['nachname'] . '_' . $values['vorname'] ) . '_' . wp_date( 'Y-m-d' ) );
