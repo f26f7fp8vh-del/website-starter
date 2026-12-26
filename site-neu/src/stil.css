@@ -145,7 +145,7 @@ footer{background:var(--tief);color:#fff;padding:clamp(48px,6vw,88px) var(--rand
 .hinweis{display:none}.texte{padding:0 var(--rand)}
 .st,.st:first-child{min-height:62svh;justify-content:flex-start;padding:30px 0 64px;scroll-margin-top:calc(42svh + 58px + var(--oben))}
 .st .satz{font-size:18px}.mark span{display:none}.schild span{font-size:14px}
-.zwei,.zahlen,.werte,footer .innen,.titelfeld .innen{grid-template-columns:minmax(0,1fr)}.titelfeld .titel-gr{order:-1;max-height:32svh}.titelfeld{min-height:0;padding-top:24px}.zwei.um .bild{order:0}
+.zwei,.zahlen,.werte,footer .innen,.titelfeld .innen{grid-template-columns:minmax(0,1fr)}.titelfeld .titel-gr{order:-1;max-height:32svh}.titelfeld{min-height:0;padding-top:24px}.titelfeld canvas{opacity:.28}.zwei.um .bild{order:0}
 .plan{grid-template-columns:minmax(0,1fr)}.plan>li,.plan>li:last-child{border:0;border-bottom:1px solid var(--linie);min-height:0;padding:16px 0;grid-template-columns:100px minmax(0,1fr)}.plan h3{grid-row:span 3;padding-top:14px}.std{grid-column:2;height:auto!important}
 .chronik{grid-template-columns:64px minmax(0,1fr);gap:22px}.wand text{font-size:13px}.wand{height:60svh}
 .intro.rueckt .buehne{border-radius:0}

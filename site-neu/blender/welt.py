@@ -241,7 +241,7 @@ for A,Z,n in((P1,P2,11),(P2,P3,6),(P3,Vector((hx+2.55,hy+1.2,hz+3.5)),11)):
     for i in range(n*2+1):
         u=i/(n*2); p=A.lerp(Z,u); p.z-=.55*4*u*(1-u)*min(1,(Z-A).length/4)
         if vor is not None: cyl('Tisch',vor,p,.009,TIEF,6)
-        if i%2 and i: ball('Lichter',(p.x,p.y,p.z-.06),.055,C('FFE3A6'),sub=1)
+        if i%2 and i: ball('Lichter',(p.x,p.y,p.z-.06),.055,C('FFE3A6'),sub=2)
         vor=p
 # Fichte, Laubbaum und Stein zum Vervielfaeltigen
 cyl('Baum',(0,0,-.3),(0,0,.7),.085,DUNKELHOLZ,10)
